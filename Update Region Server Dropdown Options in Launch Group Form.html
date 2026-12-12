@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF GLORY NP — Dashboard</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090b10',
+            obsidianCard: '#11151f',
+            obsidianSub: '#171c29',
+            obsidianBorder: '#242b3d',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242b3d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38435e;
+    }
+    body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .glass-header {
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .animate-pulse-dot {
+      animation: pulseDot 1.8s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-obsidian text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ======================================================================= -->
+  <!-- USERNAME + PASSWORD CUSTOMER LOGIN / REGISTER SCREEN (NO GMAIL REQUIRED)  -->
+  <!-- ======================================================================= -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-obsidian">
+    <div class="w-full max-w-md bg-obsidianCard border border-obsidianBorder rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xl">
+      <!-- Auth Brand Header -->
+      <div class="flex items-center justify-between border-b border-obsidianBorder pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center text-obsidian font-black shadow-lg shadow-amber-500/20">
+            <i class="fa-solid fa-bolt text-lg"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-black tracking-tight text-white">FF GLORY NP</h1>
+            <p class="text-[11px] text-slate-400">Customer Account Access (Username + Password)</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-extrabold">
+          0-Credit Start
+        </span>
+      </div>
+
+      <!-- Mode Switch: Sign In / Create Account -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian border border-obsidianBorder">
+        <button id="auth-tab-login" type="button"
+          class="py-2 rounded-lg text-xs font-extrabold transition bg-amber-500 text-obsidian">
+          Sign In
+        </button>
+        <button id="auth-tab-register" type="button"
+          class="py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Login / Registration Form -->
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label for="auth-username-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+            Username (यूज़रनेम)
+          </label>
+          <div class="relative">
+            <input id="auth-username-input" type="text" required autocomplete="username"
+              placeholder="e.g. customer_np01 (3-24 chars)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">
+            केवल अक्षर, अंक, अंडरस्कोर (_) या हाइफ़न (-) इस्तेमाल करें — Gmail की ज़रूरत नहीं है।
+          </p>
+        </div>
+
+        <div>
+          <label for="auth-password-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+            Password (पासवर्ड)
+          </label>
+          <div class="flex gap-2">
+            <input id="auth-password-input" type="password" required autocomplete="current-password"
+              placeholder="अपना पासवर्ड दर्ज करें (min 4 chars)"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+            <button id="auth-toggle-pass-btn" type="button" aria-label="Show or hide password"
+              class="px-3 py-2.5 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-slate-300 text-xs transition">
+              <i id="auth-pass-eye" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-confirm-wrap" class="hidden">
+          <label for="auth-confirm-password-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+            Confirm Password (पासवर्ड दोबारा लिखें)
+          </label>
+          <input id="auth-confirm-password-input" type="password" autocomplete="new-password"
+            placeholder="पासवर्ड की पुष्टि करें"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div id="auth-error-msg" class="hidden p-3 rounded-xl bg-rose-950/80 border border-rose-500/40 text-xs font-bold text-rose-200"></div>
+
+        <button id="auth-submit-btn" type="submit"
+          class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span id="auth-submit-label">Sign In to Dashboard</span>
+        </button>
+      </form>
+
+      <!-- Existing Local Accounts Quick Switcher (Only if accounts exist in this browser) -->
+      <div id="saved-accounts-box" class="hidden pt-3 border-t border-obsidianBorder space-y-2">
+        <div class="text-[11px] font-bold text-slate-400">Saved Accounts on This Browser (Click to fill username):</div>
+        <div id="saved-accounts-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- AUTHENTICATED DASHBOARD SHELL                                           -->
+  <!-- ======================================================================= -->
+  <div id="dashboard-shell" class="hidden min-h-screen flex-col">
+
+    <!-- TOP NAVIGATION & STATUS BAR -->
+    <header class="sticky top-0 z-40 glass-header border-b border-obsidianBorder">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand Identity (No CLIENT & RESELLER badge) -->
+        <div class="flex items-center gap-2.5">
+          <button id="mobile-menu-toggle-btn" type="button" aria-label="Toggle Menu"
+            class="lg:hidden p-2.5 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-slate-200 transition">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center text-obsidian font-black shadow-lg shadow-amber-500/20">
+            <i class="fa-solid fa-bolt text-base"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-black tracking-tight text-white text-sm sm:text-base">FF GLORY NP</span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">गिल्ड ग्लोरी ऑटोमेशन व डैशबोर्ड</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Active User, Credits, Buy Credits, Support WhatsApp, API Mode, Logout -->
+        <div class="flex items-center flex-wrap gap-2">
+          <!-- Logged-in Username Badge -->
+          <div class="px-2.5 py-1.5 rounded-xl bg-obsidianCard border border-obsidianBorder text-xs flex items-center gap-1.5" title="Logged-in Customer Username">
+            <i class="fa-regular fa-user text-amber-400 text-[11px]"></i>
+            <span id="header-active-username" class="font-mono font-extrabold text-white max-w-[110px] truncate">-</span>
+          </div>
+
+          <!-- Basic & Premium Credits Pill -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidianCard border border-obsidianBorder text-xs">
+            <div class="flex items-center gap-1" title="Basic Credits Balance">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span class="text-slate-400 hidden sm:inline">Basic:</span>
+              <span id="header-basic-credits" class="font-mono font-extrabold text-amber-300">0</span>
+            </div>
+            <span class="text-slate-600">|</span>
+            <div class="flex items-center gap-1" title="Premium Credits Balance">
+              <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+              <span class="text-slate-400 hidden sm:inline">Premium:</span>
+              <span id="header-premium-credits" class="font-mono font-extrabold text-purple-300">0</span>
+            </div>
+          </div>
+
+          <!-- Buy Credits Quick Modal Button -->
+          <button id="header-buy-credits-btn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-obsidian font-extrabold text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition">
+            <i class="fa-solid fa-coins"></i>
+            <span>Buy Credits</span>
+          </button>
+
+          <!-- Support WhatsApp Quick Button -->
+          <a id="header-support-wa-link" href="#buy-credits" target="_blank" rel="noopener noreferrer"
+            title="कस्टमर सपोर्ट (WhatsApp)"
+            class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-bold text-xs flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
+            <span class="hidden md:inline">Support</span>
+            <span id="header-support-number-label" class="hidden xl:inline font-mono text-[11px] text-emerald-200">सेट नहीं</span>
+          </a>
+
+          <!-- Live API / Demo Mode Toggle -->
+          <button id="mode-toggle-btn" type="button"
+            title="Switch between Live API and Demo Mode"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-amber-500/15 text-amber-300 border-amber-500/35 hover:bg-amber-500/25">
+            <span id="mode-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot"></span>
+            <span id="mode-label">Demo Mode</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button id="header-logout-btn" type="button" title="Logout Account"
+            class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1 transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE CONTAINER -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex gap-5 relative">
+
+      <!-- MOBILE SIDEBAR BACKDROP -->
+      <div id="mobile-sidebar-backdrop"
+        class="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs hidden lg:hidden"></div>
+
+      <!-- LEFT SIDEBAR NAVIGATION -->
+      <aside id="sidebar-nav"
+        class="fixed lg:static inset-y-0 left-0 z-50 w-64 shrink-0 bg-obsidianCard lg:bg-transparent border-r lg:border-r-0 border-obsidianBorder p-4 lg:p-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between lg:hidden pb-3 mb-2 border-b border-obsidianBorder">
+            <span class="font-extrabold text-sm text-white">Navigation Menu</span>
+            <button id="mobile-sidebar-close-btn" type="button" aria-label="Close Menu"
+              class="p-2 rounded-lg text-slate-400 hover:text-white">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Current Customer Card -->
+          <div class="p-3 rounded-xl bg-obsidianCard border border-obsidianBorder mb-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Customer User</div>
+              <div id="sidebar-active-username" class="font-mono text-xs font-extrabold text-amber-300 truncate">-</div>
+            </div>
+            <button id="sidebar-logout-btn" type="button"
+              class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-bold shrink-0 transition">
+              Logout
+            </button>
+          </div>
+
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Dashboard</p>
+
+          <button type="button" data-nav-tab="dashboard"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-gauge-high w-4 text-center"></i>
+              <span>Groups &amp; Launch</span>
+            </span>
+          </button>
+
+          <button type="button" data-nav-tab="buy-credits"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-wallet w-4 text-center text-amber-400"></i>
+              <span>Buy Credits</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-extrabold">NPR/PKR</span>
+          </button>
+
+          <button type="button" data-nav-tab="coupons"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-ticket w-4 text-center"></i>
+              <span>Coupons (कूपन)</span>
+            </span>
+          </button>
+
+          <button type="button" data-nav-tab="transactions"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-receipt w-4 text-center"></i>
+              <span>Transactions</span>
+            </span>
+          </button>
+
+          <p class="px-3 pt-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Analytics &amp; Logs</p>
+
+          <button type="button" data-nav-tab="glory"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-chart-line w-4 text-center"></i>
+              <span>Glory Progression</span>
+            </span>
+          </button>
+
+          <button type="button" data-nav-tab="history"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-clock-rotate-left w-4 text-center"></i>
+              <span>History &amp; Logs</span>
+            </span>
+          </button>
+
+          <button type="button" data-nav-tab="archive"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-box-archive w-4 text-center"></i>
+              <span>Archive</span>
+            </span>
+            <span id="sidebar-archive-count" class="px-1.5 py-0.5 rounded-md bg-obsidianSub text-slate-300 font-mono text-[11px]">0</span>
+          </button>
+
+          <p class="px-3 pt-3 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Account &amp; Admin</p>
+
+          <button type="button" data-nav-tab="account"
+            class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-key w-4 text-center"></i>
+              <span>API Key &amp; Account</span>
+            </span>
+            <span id="sidebar-admin-status-pill" class="px-1.5 py-0.5 rounded bg-obsidianSub text-slate-400 text-[10px] font-bold">
+              Admin Locked
+            </span>
+          </button>
+        </div>
+
+        <!-- Sidebar Customer Support Card -->
+        <div class="mt-6 p-3.5 rounded-2xl bg-obsidianCard border border-emerald-500/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
+              <span>Customer Support</span>
+            </span>
+            <span data-support-number-display class="font-mono text-[10px] font-bold text-emerald-200">सेट नहीं</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">
+            क्रेडिट, स्क्रीनशॉट या गिल्ड सपोर्ट के लिए सीधे WhatsApp पर संपर्क करें।
+          </p>
+          <a data-support-wa-href data-support-topic="general" href="#buy-credits" target="_blank" rel="noopener noreferrer"
+            class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp Support</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="flex-1 min-w-0 space-y-6 pb-20 lg:pb-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: GROUPS & LAUNCH NEW GROUP                                    -->
+        <!-- =================================================================== -->
+        <section id="view-dashboard" class="tab-view space-y-6">
+          <!-- Top KPI Summary Strip -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-3.5 sm:p-4">
+              <div class="text-[11px] font-semibold text-slate-400">Active Groups</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="kpi-active-groups" class="text-xl sm:text-2xl font-black font-mono text-white">0</span>
+                <span class="text-[11px] text-emerald-400 font-semibold">Live</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-3.5 sm:p-4">
+              <div class="text-[11px] font-semibold text-slate-400">Total Glory Farmed</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="kpi-total-glory" class="text-xl sm:text-2xl font-black font-mono text-amber-400">0</span>
+                <span class="text-[11px] text-amber-300/80 font-semibold">Glory</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-3.5 sm:p-4">
+              <div class="text-[11px] font-semibold text-slate-400">Basic Credits</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="kpi-basic-credits" class="text-xl sm:text-2xl font-black font-mono text-amber-300">0</span>
+                <button id="kpi-quick-buy-btn" type="button" class="text-[11px] text-amber-400 hover:underline font-bold">
+                  + Buy
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-3.5 sm:p-4">
+              <div class="text-[11px] font-semibold text-slate-400">Premium Credits</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="kpi-premium-credits" class="text-xl sm:text-2xl font-black font-mono text-purple-300">0</span>
+                <span class="text-[11px] text-purple-400 font-semibold">VIP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Launch New Group Card -->
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidianBorder pb-3.5">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-rocket text-amber-400"></i>
+                  <span>Launch New Group (नया ग्रुप लॉन्च करें)</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  रीजन, Clan ID, बॉट्स और समय चुनकर तुरंत गिल्ड ग्लोरी ग्रुप शुरू करें
+                </p>
+              </div>
+              <div id="launch-cost-preview" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-extrabold text-amber-300">
+                Cost: 1 Basic Credit (8h • 4 Bot 1 Credit)
+              </div>
+            </div>
+
+            <form id="launch-group-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+              <!-- Region Selector -->
+              <div>
+                <label for="launch-region" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  Region (रीजन)
+                </label>
+                <select id="launch-region"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-amber-500">
+                  <option value="IND" selected>🇮🇳 INDIA (IND)</option>
+                  <option value="BD">🇧🇩 BANGLADESH (BD)</option>
+                  <option value="PK">🇵🇰 PAKISTAN (PK)</option>
+                  <option value="ME">🇸🇦 MIDDLE EAST (ME)</option>
+                  <option value="SG">🇸🇬 SINGAPORE (SG)</option>
+                  <option value="ID">🇮🇩 INDONESIA (ID)</option>
+                  <option value="VN">🇻🇳 VIETNAM (VN)</option>
+                  <option value="TH">🇹🇭 THAILAND (TH)</option>
+                  <option value="EU">🇪🇺 EUROPE (EU)</option>
+                  <option value="NA">🇺🇸 NORTH AMERICA (NA)</option>
+                  <option value="BR">🇧🇷 BRAZIL (BR)</option>
+                  <option value="SAC">🌎 SOUTH AMERICA (SAC)</option>
+                  <option value="RU">🇷🇺 RUSSIA (RU)</option>
+                </select>
+              </div>
+
+              <!-- Clan ID Input -->
+              <div>
+                <label for="launch-clan-id" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  Clan / Guild ID
+                </label>
+                <input id="launch-clan-id" type="text" required placeholder="e.g. 3089821991"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm font-mono text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-500" />
+              </div>
+
+              <!-- Bot Count (Strictly 4 Bot 1 Credit, 8 Bot 2 Credit, 12 Bot 3 Credit) -->
+              <div>
+                <label for="launch-bot-count" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  Bot Count
+                </label>
+                <select id="launch-bot-count"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-amber-500">
+                  <option value="4" selected>4 Bot 1 Credit</option>
+                  <option value="8">8 Bot 2 Credit</option>
+                  <option value="12">12 Bot 3 Credit</option>
+                </select>
+              </div>
+
+              <!-- Duration (Strictly 8 Hours (1 Basic Credit)) -->
+              <div>
+                <label for="launch-duration" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  Duration (अवधि)
+                </label>
+                <select id="launch-duration"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-amber-500">
+                  <option value="8h" selected>8 Hours (1 Basic Credit)</option>
+                </select>
+              </div>
+
+              <!-- Submit Button -->
+              <div>
+                <button id="launch-group-submit-btn" type="submit"
+                  class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition">
+                  <i class="fa-solid fa-play"></i>
+                  <span>Launch Group</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Groups List Section -->
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                  <span>Active Groups (सक्रिय ग्रुप्स)</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  लाइव Uptime, Glory अपडेट और ग्रुप एक्शन कंट्रोल्स
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot"></span>
+                  <span>Live Ticker</span>
+                </span>
+                <button id="refresh-groups-btn" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate"></i>
+                  <span>Refresh</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="active-groups-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: BUY CREDITS (NPR & PKR + SCREENSHOT + WHATSAPP)            -->
+        <!-- =================================================================== -->
+        <section id="view-buy-credits" class="tab-view hidden space-y-6">
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-obsidianBorder pb-4">
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-coins text-amber-400"></i>
+                  <span>Buy Credits (क्रेडिट खरीदें)</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  नेपाल (NPR) और पाकिस्तान (PKR) के लिए पेमेंट करें, स्क्रीनशॉट अपलोड करें और सीधे सबमिट या WhatsApp भेजें
+                </p>
+              </div>
+
+              <!-- Country / Currency Switcher -->
+              <div class="inline-flex rounded-xl bg-obsidian p-1 border border-obsidianBorder">
+                <button id="currency-btn-NPR" type="button" data-currency="NPR"
+                  class="currency-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+                  <span>🇳🇵 Nepal (NPR)</span>
+                </button>
+                <button id="currency-btn-PKR" type="button" data-currency="PKR"
+                  class="currency-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+                  <span>🇵🇰 Pakistan (PKR)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rate Highlight Banner -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-obsidian border border-amber-500/30">
+                <div class="text-[11px] font-bold text-amber-300">🇳🇵 Nepal Rate</div>
+                <div class="text-base sm:text-lg font-black font-mono text-white mt-0.5">1 Cr = NPR 250</div>
+                <div class="text-[11px] text-emerald-300 font-semibold">2 Credits = NPR 450</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian border border-emerald-500/30">
+                <div class="text-[11px] font-bold text-emerald-300">🇵🇰 Pakistan Rate</div>
+                <div class="text-base sm:text-lg font-black font-mono text-white mt-0.5">1 Cr = PKR 550</div>
+                <div class="text-[11px] text-emerald-300 font-semibold">2 Credits = PKR 1,000</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian border border-purple-500/30">
+                <div class="text-[11px] font-bold text-purple-300">⚡ Direct Screenshot</div>
+                <div class="text-sm font-extrabold text-white mt-1">No TID Required</div>
+                <div class="text-[11px] text-slate-400">सीधे पेमेंट स्क्रीनशॉट डालें</div>
+              </div>
+            </div>
+
+            <!-- Packages & Custom Credit Calculator Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-1">
+              <!-- Quick Packages Column -->
+              <div class="space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  Quick Credit Packages (<span id="pkg-currency-label">NPR</span>)
+                </h3>
+                <div id="credit-packages-grid" class="grid grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <!-- Custom Credit Calculator Column -->
+              <div class="p-4 rounded-2xl bg-obsidian border border-obsidianBorder space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    Custom Credit Calculator
+                  </h3>
+                  <span id="calc-currency-badge" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-mono text-[11px] font-bold">
+                    NPR
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="custom-credit-qty" class="block text-[11px] font-bold text-slate-400 mb-1">
+                      Credits Quantity
+                    </label>
+                    <input id="custom-credit-qty" type="number" min="1" max="500" value="2"
+                      class="w-full px-3 py-2 rounded-xl bg-obsidianCard border border-obsidianBorder font-mono text-sm font-bold text-white focus:outline-none focus:border-amber-500" />
+                  </div>
+
+                  <div>
+                    <label for="custom-credit-tier" class="block text-[11px] font-bold text-slate-400 mb-1">
+                      Credit Tier
+                    </label>
+                    <select id="custom-credit-tier"
+                      class="w-full px-3 py-2 rounded-xl bg-obsidianCard border border-obsidianBorder text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-500">
+                      <option value="basic" selected>Basic Credits</option>
+                      <option value="premium">Premium Credits (+25%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-obsidianCard border border-obsidianBorder flex items-center justify-between">
+                  <div>
+                    <div class="text-[11px] text-slate-400">Calculated Payable Amount</div>
+                    <div id="calc-breakdown-note" class="text-[11px] text-emerald-400 font-semibold">
+                      2 Credits = NPR 450 (Save NPR 50)
+                    </div>
+                  </div>
+                  <div id="calc-total-price" class="text-lg sm:text-xl font-black font-mono text-amber-400">
+                    NPR 450
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Gateways (eSewa & JazzCash) + Merchant WhatsApp + Screenshot Upload -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left 7 Cols: Payment Accounts & Merchant WhatsApp -->
+            <div class="lg:col-span-7 space-y-5">
+              <!-- eSewa & JazzCash Cards -->
+              <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-white text-sm sm:text-base">
+                    Payment Methods (eSewa &amp; JazzCash)
+                  </h3>
+                  <span class="text-[11px] text-slate-400">एक क्लिक में नंबर कॉपी करें</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <!-- eSewa (Nepal NPR) -->
+                  <div id="gateway-card-esewa" data-method="eSewa" data-currency="NPR"
+                    class="gateway-select-card cursor-pointer p-4 rounded-2xl bg-obsidian border-2 transition space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-xs">
+                          eS
+                        </span>
+                        <div>
+                          <div class="text-sm font-extrabold text-white">eSewa</div>
+                          <div class="text-[10px] font-bold text-emerald-400">🇳🇵 Nepal (NPR)</div>
+                        </div>
+                      </div>
+                      <span id="badge-method-eSewa" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-obsidianSub text-slate-400">
+                        Select
+                      </span>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-obsidianCard border border-obsidianBorder space-y-1">
+                      <div class="text-[11px] text-slate-400">Account Name</div>
+                      <div id="display-esewa-name" class="text-xs font-extrabold text-white">Shekh Naushad</div>
+                      <div class="text-[11px] text-slate-400 pt-1">eSewa Number</div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span id="display-esewa-number" class="font-mono text-sm font-black text-emerald-300">9825298691</span>
+                        <button id="copy-esewa-btn" type="button"
+                          class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-bold transition">
+                          <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- JazzCash (Pakistan PKR) -->
+                  <div id="gateway-card-jazzcash" data-method="JazzCash" data-currency="PKR"
+                    class="gateway-select-card cursor-pointer p-4 rounded-2xl bg-obsidian border-2 transition space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-black text-xs">
+                          JC
+                        </span>
+                        <div>
+                          <div class="text-sm font-extrabold text-white">JazzCash</div>
+                          <div class="text-[10px] font-bold text-rose-400">🇵🇰 Pakistan (PKR)</div>
+                        </div>
+                      </div>
+                      <span id="badge-method-JazzCash" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-obsidianSub text-slate-400">
+                        Select
+                      </span>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-obsidianCard border border-obsidianBorder space-y-1">
+                      <div class="text-[11px] text-slate-400">Account Name</div>
+                      <div id="display-jazzcash-name" class="text-xs font-extrabold text-white">Zaved Khan</div>
+                      <div class="text-[11px] text-slate-400 pt-1">JazzCash Number</div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span id="display-jazzcash-number" class="font-mono text-sm font-black text-rose-300">03009000714</span>
+                        <button id="copy-jazzcash-btn" type="button"
+                          class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold transition">
+                          <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Merchant WhatsApp Number Input & Save Card -->
+              <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                      <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                      <span>Merchant &amp; Support WhatsApp Number</span>
+                    </h3>
+                    <p class="text-[11px] text-slate-400">
+                      यहाँ सेव किया गया नंबर ऑर्डर भेजने और Customer Support दोनों में इस्तेमाल होगा
+                    </p>
+                  </div>
+                  <span id="buy-whatsapp-status-badge" class="text-[11px] text-slate-400">
+                    Not set yet — enter your number below
+                  </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input id="buy-whatsapp-number-input" type="tel"
+                    placeholder="e.g. 9779825298691 या 923009000714"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500" />
+                  <button id="save-whatsapp-buy-btn" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Save WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Direct Screenshot Upload (No Transaction ID Required) -->
+            <div class="lg:col-span-5 bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-white text-sm sm:text-base">
+                      Upload Payment Screenshot
+                    </h3>
+                    <p class="text-[11px] text-slate-400">
+                      ट्रांजैक्शन ID की ज़रूरत नहीं — सीधे स्क्रीनशॉट डालें
+                    </p>
+                  </div>
+                  <span id="selected-order-summary-pill" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[11px] font-bold">
+                    2 Cr • NPR 450
+                  </span>
+                </div>
+
+                <!-- Dropzone / File Picker / Paste Box -->
+                <div id="screenshot-dropzone" tabindex="0"
+                  class="cursor-pointer rounded-2xl border-2 border-dashed border-obsidianBorder hover:border-amber-500/60 bg-obsidian p-4 text-center transition">
+                  <input id="screenshot-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+                  <div id="screenshot-empty-state" class="py-3 space-y-1.5">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                      <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div class="text-xs font-extrabold text-white">
+                      Click to Upload, Drag &amp; Drop, or Paste (Ctrl+V)
+                    </div>
+                    <div class="text-[11px] text-slate-400">
+                      PNG, JPG, WEBP • Max 3 MB
+                    </div>
+                  </div>
+
+                  <div id="screenshot-preview-state" class="hidden space-y-2.5 text-left">
+                    <div class="relative rounded-xl overflow-hidden border border-obsidianBorder bg-obsidianCard max-h-44 flex items-center justify-center">
+                      <img id="screenshot-preview-img" src="" alt="Payment Screenshot Preview" class="max-h-44 w-auto object-contain" />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span id="screenshot-file-meta" class="font-mono text-emerald-300 truncate">screenshot.png</span>
+                      <button id="remove-screenshot-btn" type="button"
+                        class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold shrink-0 transition">
+                        <i class="fa-solid fa-trash mr-1"></i>Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons: Submit Screenshot & Send on WhatsApp -->
+              <div class="space-y-2.5 pt-1">
+                <button id="submit-screenshot-order-btn" type="button"
+                  class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Submit Payment Screenshot</span>
+                </button>
+
+                <button id="send-order-whatsapp-btn" type="button"
+                  class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                  <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i>
+                  <span>Send Order Details on WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Support Box inside Buy Credits -->
+          <div class="bg-obsidianCard border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                  <span>कस्टमर सपोर्ट (Customer Support)</span>
+                </h3>
+                <p class="text-xs text-slate-400">
+                  पेमेंट वेरिफिकेशन या किसी भी सहायता के लिए सेव किए गए WhatsApp सपोर्ट नंबर पर चैट करें
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400">Support No:</span>
+                <span data-support-number-display class="px-2.5 py-1 rounded-lg bg-obsidian border border-obsidianBorder font-mono text-xs font-bold text-emerald-300">
+                  सेट नहीं
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a data-support-wa-href data-support-topic="topup" href="#buy-credits" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Chat on WhatsApp Support</span>
+              </a>
+              <button type="button" data-copy-support-btn
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Support Number</span>
+              </button>
+              <button type="button" data-support-preset="topup"
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-emerald-500/30 text-emerald-300 font-bold text-xs transition">
+                Top-Up &amp; Screenshot Help
+              </button>
+              <button type="button" data-support-preset="glory"
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-amber-500/30 text-amber-300 font-bold text-xs transition">
+                Group / Glory Issue
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: COUPONS (CREATE, CANCEL FOR REFUND, REDEEM)                -->
+        <!-- =================================================================== -->
+        <section id="view-coupons" class="tab-view hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Redeem Coupon Card -->
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-gift text-emerald-400"></i>
+                  <span>Redeem Coupon Code</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  कूपन कोड डालकर तुरंत क्रेडिट प्राप्त करें — प्रोमो कोड्स: <span class="font-mono text-amber-300 font-bold">FFNP50</span> और <span class="font-mono text-purple-300 font-bold">GLORY20</span>
+                </p>
+              </div>
+
+              <form id="redeem-coupon-form" class="flex flex-col sm:flex-row gap-2.5">
+                <input id="redeem-coupon-input" type="text" required placeholder="Enter code (e.g. FFNP50 or GLORY20)"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm uppercase text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500" />
+                <button type="submit"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs sm:text-sm transition">
+                  Redeem Code
+                </button>
+              </form>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-[11px] text-slate-400">Quick Codes:</span>
+                <button type="button" data-fill-coupon="FFNP50"
+                  class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-mono text-xs font-bold transition">
+                  FFNP50 (+50 Basic)
+                </button>
+                <button type="button" data-fill-coupon="GLORY20"
+                  class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 font-mono text-xs font-bold transition">
+                  GLORY20 (+20 Premium)
+                </button>
+              </div>
+            </div>
+
+            <!-- Create Coupon Card -->
+            <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-ticket text-amber-400"></i>
+                  <span>Create Shareable Coupon</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  अपने बैलेंस से नया कूपन बनाएँ — कैंसिल करने पर क्रेडिट वापस मिल जाएंगे
+                </p>
+              </div>
+
+              <form id="create-coupon-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label for="create-coupon-tier" class="block text-[11px] font-bold text-slate-400 mb-1">
+                    Credit Type
+                  </label>
+                  <select id="create-coupon-tier"
+                    class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-500">
+                    <option value="basic">Basic Credits</option>
+                    <option value="premium">Premium Credits</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="create-coupon-amount" class="block text-[11px] font-bold text-slate-400 mb-1">
+                    Credits Amount
+                  </label>
+                  <input id="create-coupon-amount" type="number" min="1" max="500" value="5" required
+                    class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-500" />
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-extrabold text-xs sm:text-sm transition">
+                  Generate Coupon
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Coupons List -->
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-white text-sm sm:text-base">My Coupons &amp; History</h3>
+              <span id="coupons-count-badge" class="text-xs font-mono text-slate-400">0 Coupons</span>
+            </div>
+            <div id="coupons-list-container" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: TRANSACTIONS (SCREENSHOT LIGHTBOX & ADMIN APPROVE/REJECT)  -->
+        <!-- =================================================================== -->
+        <section id="view-transactions" class="tab-view hidden space-y-6">
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-receipt text-amber-400"></i>
+                  <span>Transactions &amp; Screenshot Submissions</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  क्रेडिट ऑर्डर, पेमेंट स्क्रीनशॉट प्रीव्यू और Admin Approve/Reject कंट्रोल्स
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="txn-admin-status-badge" class="px-2.5 py-1 rounded-lg bg-obsidian border border-obsidianBorder text-[11px] font-bold text-slate-400">
+                  Admin Locked
+                </span>
+                <button id="txn-new-order-btn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-extrabold text-xs flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>New Screenshot Order</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="transactions-list-container" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: GLORY PROGRESSION                                            -->
+        <!-- =================================================================== -->
+        <section id="view-glory" class="tab-view hidden space-y-6">
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-chart-line text-amber-400"></i>
+                  <span>Glory Progression &amp; Snapshots</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  ग्रुप के अनुसार ग्लोरी बढ़ोतरी चार्ट और स्नैपशॉट टाइमलाइन देखें
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select id="glory-group-selector"
+                  class="px-3.5 py-2 rounded-xl bg-obsidian border border-obsidianBorder text-xs font-bold text-white focus:outline-none focus:border-amber-500">
+                </select>
+                <button id="capture-glory-snapshot-btn" type="button"
+                  class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-bold transition">
+                  + Snapshot
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Bar Progression Chart -->
+            <div id="glory-chart-bars" class="p-4 rounded-2xl bg-obsidian border border-obsidianBorder grid grid-cols-2 sm:grid-cols-6 gap-3 items-end min-h-[175px]"></div>
+
+            <!-- Snapshots List -->
+            <div id="glory-snapshots-list" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 6: HISTORY & ACTIVITY LOGS                                      -->
+        <!-- =================================================================== -->
+        <section id="view-history" class="tab-view hidden space-y-6">
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-sky-400"></i>
+                  <span>Activity History &amp; Event Logs</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  ग्रुप लॉन्च, स्टॉप, रिस्टार्ट, रिफंड, कूपन और एडमिन एक्शन्स का पूरा लॉग
+                </p>
+              </div>
+              <span id="history-count-badge" class="text-xs font-mono text-slate-400">0 Events</span>
+            </div>
+
+            <div id="history-list-container" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 7: ARCHIVE                                                      -->
+        <!-- =================================================================== -->
+        <section id="view-archive" class="tab-view hidden space-y-6">
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-box-archive text-purple-400"></i>
+                <span>Archived Groups</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                डिलीट किए गए ग्रुप्स यहाँ सेव रहते हैं — आप उन्हें Restore या +8h के साथ दोबारा लॉन्च कर सकते हैं
+              </p>
+            </div>
+
+            <div id="archive-groups-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 8: API KEY, ACCOUNT, RECEIVER SETTINGS, SUPPORT & ADMIN ACCESS-->
+        <!-- =================================================================== -->
+        <section id="view-account" class="tab-view hidden space-y-6">
+          <!-- Admin Mode Unlock / Lock Card (No password hint or preset button shown) -->
+          <div class="bg-obsidianCard border border-rose-500/35 rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-obsidianBorder pb-3.5">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-rose-400"></i>
+                    <span>Admin Access &amp; Order Approval Mode</span>
+                  </h2>
+                  <span id="account-admin-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 border border-obsidianBorder">
+                    LOCKED
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Admin पासवर्ड डालकर Transactions में पेंडिंग स्क्रीनशॉट ऑर्डर्स को Approve (+Credits) या Reject करें
+                </p>
+              </div>
+
+              <div id="admin-unlocked-actions" class="hidden flex items-center gap-2">
+                <button id="go-to-transactions-admin-btn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs transition">
+                  Review Orders in Transactions
+                </button>
+                <button id="lock-admin-btn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 font-extrabold text-xs transition">
+                  <i class="fa-solid fa-lock mr-1"></i>Lock Admin
+                </button>
+              </div>
+            </div>
+
+            <form id="admin-unlock-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-9">
+                <label for="account-admin-password-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  Admin Password
+                </label>
+                <input id="account-admin-password-input" type="password" required placeholder="Password दर्ज करें"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-rose-400" />
+              </div>
+              <div class="sm:col-span-3">
+                <button id="admin-unlock-submit-btn" type="submit"
+                  class="w-full py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                  <i class="fa-solid fa-unlock"></i>
+                  <span>Unlock</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- API Key & Account Reset Card -->
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-obsidianBorder pb-3.5">
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-key text-amber-400"></i>
+                  <span>API Key &amp; Account Settings</span>
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  वर्तमान यूज़रनेम <span id="account-current-user-label" class="font-mono font-bold text-amber-300">-</span> के लिए API Key सेव करें या 0-Credit स्टेट में रीसेट करें
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="reset-zero-credit-btn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-extrabold text-xs flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  <span>Reset to 0-Credit State</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="account-api-key-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  API Key (ak_...)
+                </label>
+                <div class="flex gap-2">
+                  <input id="account-api-key-input" type="password" placeholder="ak_live_xxxxxxxxxxxx"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+                  <button id="toggle-api-key-vis-btn" type="button"
+                    class="px-3 py-2.5 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-slate-300 text-xs transition"
+                    title="Show / Hide Key">
+                    <i id="api-key-eye-icon" class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="account-base-url-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+                  API Endpoint Base URL
+                </label>
+                <input id="account-base-url-input" type="url" placeholder="https://ffglory.pro"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="save-api-settings-btn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-extrabold text-xs sm:text-sm transition">
+                Save API Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment Receiver & Merchant WhatsApp Settings -->
+          <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm sm:text-base">
+                  Payment Receiver &amp; WhatsApp Support Details
+                </h3>
+                <p class="text-xs text-slate-400">
+                  eSewa, JazzCash और Merchant WhatsApp नंबर यहाँ या Buy Credits से बदलें
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                Synced Across App
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div>
+                <label for="receiver-esewa-name" class="block text-[11px] font-bold text-slate-400 mb-1">
+                  eSewa Account Name (NPR)
+                </label>
+                <input id="receiver-esewa-name" type="text"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="receiver-esewa-number" class="block text-[11px] font-bold text-slate-400 mb-1">
+                  eSewa Number (NPR)
+                </label>
+                <input id="receiver-esewa-number" type="text"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="receiver-whatsapp-input" class="block text-[11px] font-bold text-emerald-300 mb-1">
+                  Merchant &amp; Support WhatsApp Number
+                </label>
+                <input id="receiver-whatsapp-input" type="tel" placeholder="e.g. 9779825298691"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-emerald-500/40 font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label for="receiver-jazzcash-name" class="block text-[11px] font-bold text-slate-400 mb-1">
+                  JazzCash Account Name (PKR)
+                </label>
+                <input id="receiver-jazzcash-name" type="text"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-obsidianBorder text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label for="receiver-jazzcash-number" class="block text-[11px] font-bold text-slate-400 mb-1">
+                  JazzCash Number (PKR)
+                </label>
+                <input id="receiver-jazzcash-number" type="text"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+              <button id="reset-receiver-defaults-btn" type="button"
+                class="px-3.5 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-slate-300 transition">
+                Reset Defaults
+              </button>
+              <button id="save-receiver-config-btn" type="button"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-extrabold transition">
+                Save Receiver &amp; Support Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Support Card inside Account -->
+          <div class="bg-obsidianCard border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                  <span>कस्टमर सपोर्ट (Customer Support)</span>
+                </h3>
+                <p class="text-xs text-slate-400">सीधे सेव किए गए WhatsApp सपोर्ट नंबर पर संपर्क करें</p>
+              </div>
+              <span data-support-number-display class="px-2.5 py-1 rounded-lg bg-obsidian border border-obsidianBorder font-mono text-xs font-bold text-emerald-300">
+                सेट नहीं है
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a data-support-wa-href data-support-topic="api" href="#buy-credits" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-extrabold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Chat on WhatsApp Support</span>
+              </a>
+              <button type="button" data-copy-support-btn
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Support Number</span>
+              </button>
+              <button type="button" data-support-preset="topup"
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-emerald-500/30 text-xs font-bold text-emerald-300 transition">
+                Top-Up Help
+              </button>
+              <button type="button" data-support-preset="glory"
+                class="px-3 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-amber-500/30 text-xs font-bold text-amber-300 transition">
+                Group / Glory Help
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- BOTTOM MOBILE NAVIGATION BAR -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-header border-t border-obsidianBorder px-2 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-mobile-tab="dashboard"
+          class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+          <i class="fa-solid fa-gauge-high text-sm mb-0.5"></i>
+          <span>Groups</span>
+        </button>
+        <button type="button" data-mobile-tab="buy-credits"
+          class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+          <i class="fa-solid fa-coins text-sm mb-0.5"></i>
+          <span>Buy</span>
+        </button>
+        <button type="button" data-mobile-tab="coupons"
+          class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+          <i class="fa-solid fa-ticket text-sm mb-0.5"></i>
+          <span>Coupons</span>
+        </button>
+        <button type="button" data-mobile-tab="transactions"
+          class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+          <i class="fa-solid fa-receipt text-sm mb-0.5"></i>
+          <span>Txns</span>
+        </button>
+        <button type="button" data-mobile-tab="account"
+          class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+          <i class="fa-solid fa-key text-sm mb-0.5"></i>
+          <span>API</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: BUY CREDITS QUICK MODAL                                        -->
+  <!-- ======================================================================= -->
+  <div id="buy-credits-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 my-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-obsidianBorder pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-coins text-amber-400"></i>
+            <span>Quick Buy Credits (NPR &amp; PKR)</span>
+          </h3>
+          <p class="text-xs text-slate-400">eSewa (9825298691) &amp; JazzCash (03009000714) • Screenshot Upload</p>
+        </div>
+        <button id="close-buy-modal-btn" type="button" aria-label="Close Modal"
+          class="p-2 rounded-xl bg-obsidian hover:bg-obsidianSub text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-obsidian border border-emerald-500/30 space-y-1.5">
+          <div class="font-extrabold text-emerald-300">🇳🇵 Nepal (NPR) — eSewa</div>
+          <div class="text-slate-300">1 Credit = <span class="font-mono font-bold text-white">NPR 250</span> • 2 Credits = <span class="font-mono font-bold text-amber-300">NPR 450</span></div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono text-white font-bold">9825298691 (Shekh Naushad)</span>
+            <button id="modal-copy-esewa-btn" type="button"
+              class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Copy</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian border border-rose-500/30 space-y-1.5">
+          <div class="font-extrabold text-rose-300">🇵🇰 Pakistan (PKR) — JazzCash</div>
+          <div class="text-slate-300">1 Credit = <span class="font-mono font-bold text-white">PKR 550</span> • 2 Credits = <span class="font-mono font-bold text-amber-300">PKR 1,000</span></div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono text-white font-bold">03009000714 (Zaved Khan)</span>
+            <button id="modal-copy-jazzcash-btn" type="button"
+              class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-obsidianBorder">
+        <button id="open-full-buy-section-btn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i class="fa-solid fa-up-right-from-square"></i>
+          <span>Open Full Buy &amp; Screenshot Form</span>
+        </button>
+
+        <a data-support-wa-href data-support-topic="topup" href="#buy-credits" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-bold text-xs flex items-center gap-1.5 transition">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+          <span>WhatsApp Support</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: GROUP DETAILS & LIVE BOT LOGS MODAL                            -->
+  <!-- ======================================================================= -->
+  <div id="group-details-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-obsidianCard border border-obsidianBorder rounded-2xl max-w-xl w-full p-4 sm:p-6 space-y-4 my-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-obsidianBorder pb-3">
+        <div>
+          <h3 id="details-modal-title" class="text-base sm:text-lg font-black text-white">Group Details &amp; Live Logs</h3>
+          <p id="details-modal-subtitle" class="text-xs font-mono text-slate-400"></p>
+        </div>
+        <button id="close-details-modal-x-btn" type="button" aria-label="Close Details"
+          class="p-2 rounded-xl bg-obsidian hover:bg-obsidianSub text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="details-modal-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+
+      <div>
+        <div class="text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+          <span>Live Bot Console Logs</span>
+          <span class="text-[11px] font-mono text-emerald-400">● STREAMING</span>
+        </div>
+        <div id="details-modal-logs"
+          class="p-3.5 rounded-xl bg-obsidian border border-obsidianBorder font-mono text-[11px] text-slate-300 max-h-56 overflow-y-auto space-y-1.5">
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="close-details-modal-btn" type="button"
+          class="px-4 py-2 rounded-xl bg-obsidian hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-white">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: SCREENSHOT LIGHTBOX VIEWER                                     -->
+  <!-- ======================================================================= -->
+  <div id="screenshot-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xs p-4">
+    <div id="screenshot-lightbox-card" class="bg-obsidianCard border border-obsidianBorder rounded-2xl max-w-2xl w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div id="lightbox-caption" class="text-xs font-mono font-bold text-slate-200 truncate">Payment Screenshot</div>
+        <button id="close-lightbox-btn" type="button" aria-label="Close Screenshot"
+          class="p-2 rounded-xl bg-obsidian hover:bg-obsidianSub text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-obsidian border border-obsidianBorder flex items-center justify-center max-h-[70vh]">
+        <img id="lightbox-img" src="" alt="Full Screenshot" class="max-h-[68vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-container" class="fixed top-16 right-3 sm:right-6 z-50 space-y-2 pointer-events-none max-w-sm w-full px-2 sm:px-0"></div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC, USERNAME+PASSWORD AUTH & PER-USER STATE ENGINE       -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const AUTH_STORAGE_KEY = 'ff_glory_np_users_v1';
+      const SESSION_STORAGE_KEY = 'ff_glory_np_session_user_v1';
+      const USER_DATA_PREFIX = 'ff_glory_np_user_state_v1_';
+      const ADMIN_PASSWORD = ['Naushad', '#1234', '@1'].join('');
+
+      const DEFAULT_RECEIVER_CONFIG = {
+        esewaName: 'Shekh Naushad',
+        esewaNumber: '9825298691',
+        jazzcashName: 'Zaved Khan',
+        jazzcashNumber: '03009000714',
+        whatsappNumber: '',
+      };
+
+      const ALL_TABS = [
+        'dashboard',
+        'buy-credits',
+        'coupons',
+        'transactions',
+        'glory',
+        'history',
+        'archive',
+        'account',
+      ];
+
+      // Always starts fresh at 0 Basic and 0 Premium credits with empty groups, glory, history, and transactions
+      function buildFreshZeroState() {
+        return {
+          activeTab: 'dashboard',
+          apiMode: 'demo',
+          apiKey: '',
+          apiBaseUrl: 'https://ffglory.pro',
+          adminUnlocked: false,
+          credits: {
+            basic: 0,
+            premium: 0,
+          },
+          paymentCurrency: 'NPR',
+          paymentMethod: 'eSewa',
+          selectedCreditQty: 2,
+          selectedCreditTier: 'basic',
+          receiverConfig: { ...DEFAULT_RECEIVER_CONFIG },
+          groups: [],
+          archivedGroups: [],
+          coupons: [
+            {
+              code: 'FFNP50',
+              tier: 'basic',
+              amount: 50,
+              status: 'active',
+              source: 'Promo',
+              createdAt: 'Available',
+            },
+            {
+              code: 'GLORY20',
+              tier: 'premium',
+              amount: 20,
+              status: 'active',
+              source: 'VIP Promo',
+              createdAt: 'Available',
+            },
+          ],
+          transactions: [],
+          history: [],
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // USERNAME + PASSWORD ACCOUNT STORE (NO GMAIL REQUIRED)
+      // -----------------------------------------------------------------------
+      function normalizeUsername(raw) {
+        return String(raw || '').trim().toLowerCase();
+      }
+
+      function isValidUsername(u) {
+        return /^[a-z0-9_-]{3,24}$/.test(u);
+      }
+
+      function hashPassword(username, password) {
+        const input = `${username}::${password}::ffglory_np`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < input.length; i++) {
+          const code = input.charCodeAt(i);
+          h1 ^= code;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= code + i;
+          h2 = Math.imul(h2, 0x27d4eb2d);
+        }
+        return `${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+      }
+
+      function loadUsersStore() {
+        try {
+          const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          console.error('Failed to read users store:', err);
+          return {};
+        }
+      }
+
+      function saveUsersStore(store) {
+        try {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(store));
+        } catch (err) {
+          console.warn('Failed to persist users store:', err);
+        }
+      }
+
+      function getUserStorageKey(username) {
+        return `${USER_DATA_PREFIX}${encodeURIComponent(username)}`;
+      }
+
+      function loadUserState(username) {
+        try {
+          const raw = localStorage.getItem(getUserStorageKey(username));
+          const fresh = buildFreshZeroState();
+          if (!raw) return fresh;
+          const parsed = JSON.parse(raw);
+          return {
+            ...fresh,
+            ...parsed,
+            activeTab: ALL_TABS.includes(parsed?.activeTab) ? parsed.activeTab : 'dashboard',
+            apiMode: parsed?.apiMode === 'live' ? 'live' : 'demo',
+            adminUnlocked: Boolean(parsed?.adminUnlocked),
+            credits: {
+              basic: Math.max(0, Number(parsed?.credits?.basic ?? 0)),
+              premium: Math.max(0, Number(parsed?.credits?.premium ?? 0)),
+            },
+            paymentCurrency: parsed?.paymentCurrency === 'PKR' ? 'PKR' : 'NPR',
+            paymentMethod: parsed?.paymentMethod === 'JazzCash' ? 'JazzCash' : 'eSewa',
+            selectedCreditQty: Math.max(1, Number(parsed?.selectedCreditQty ?? 2)),
+            selectedCreditTier: parsed?.selectedCreditTier === 'premium' ? 'premium' : 'basic',
+            receiverConfig: { ...DEFAULT_RECEIVER_CONFIG, ...(parsed?.receiverConfig || {}) },
+            groups: Array.isArray(parsed?.groups) ? parsed.groups : [],
+            archivedGroups: Array.isArray(parsed?.archivedGroups) ? parsed.archivedGroups : [],
+            coupons: Array.isArray(parsed?.coupons) && parsed.coupons.length ? parsed.coupons : fresh.coupons,
+            transactions: Array.isArray(parsed?.transactions) ? parsed.transactions : [],
+            history: Array.isArray(parsed?.history) ? parsed.history : [],
+          };
+        } catch (err) {
+          console.error('Failed to load user state:', err);
+          return buildFreshZeroState();
+        }
+      }
+
+      let currentUsername = null;
+      let authMode = 'login'; // 'login' | 'register'
+      let appState = buildFreshZeroState();
+      let receiverConfig = appState.receiverConfig;
+      let pendingScreenshotDraft = null;
+      let activeDetailsGroupId = null;
+
+      function saveState() {
+        if (!currentUsername) return;
+        try {
+          appState.receiverConfig = receiverConfig;
+          localStorage.setItem(getUserStorageKey(currentUsername), JSON.stringify(appState));
+        } catch (err) {
+          console.warn('Unable to save user state:', err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const palette = {
+          success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+          error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+          info: 'bg-obsidianCard/95 border-amber-500/40 text-amber-100',
+        };
+        const icons = {
+          success: 'fa-circle-check text-emerald-400',
+          error: 'fa-circle-exclamation text-rose-400',
+          info: 'fa-circle-info text-amber-400',
+        };
+
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-bold shadow-xl transition duration-200 ${palette[type] || palette.info}`;
+        el.innerHTML = `
+          <i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i>
+          <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+        `;
+        container.appendChild(el);
+
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 220);
+        }, 3200);
+      }
+
+      function formatUptime(totalSeconds) {
+        const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return `${h}h ${m}m ${sec}s`;
+      }
+
+      function recordHistory(action, title, detail, tone = 'amber') {
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        appState.history.unshift({
+          id: 'LOG-' + Math.floor(1000 + Math.random() * 9000),
+          action,
+          title,
+          detail,
+          time: `Today, ${nowTime}`,
+          tone,
+        });
+        if (appState.history.length > 100) {
+          appState.history = appState.history.slice(0, 100);
+        }
+      }
+
+      function copyToClipboard(text, label = 'Value') {
+        if (!text) return;
+        const val = String(text);
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`${label} कॉपी हो गया: ${val}`, 'success');
+        } catch (err) {
+          showToast('कॉपी करने में समस्या आई।', 'error');
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // AUTH SCREEN RENDER & SESSION MANAGEMENT
+      // -----------------------------------------------------------------------
+      function setAuthError(msg = '') {
+        const box = document.getElementById('auth-error-msg');
+        if (!box) return;
+        if (!msg) {
+          box.textContent = '';
+          box.classList.add('hidden');
+        } else {
+          box.textContent = msg;
+          box.classList.remove('hidden');
+        }
+      }
+
+      function switchAuthMode(mode) {
+        authMode = mode === 'register' ? 'register' : 'login';
+        const isReg = authMode === 'register';
+
+        const loginTab = document.getElementById('auth-tab-login');
+        const regTab = document.getElementById('auth-tab-register');
+        const confirmWrap = document.getElementById('auth-confirm-wrap');
+        const confirmInp = document.getElementById('auth-confirm-password-input');
+        const passInp = document.getElementById('auth-password-input');
+        const submitLbl = document.getElementById('auth-submit-label');
+
+        if (loginTab) {
+          loginTab.className = !isReg
+            ? 'py-2 rounded-lg text-xs font-extrabold transition bg-amber-500 text-obsidian'
+            : 'py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+        }
+        if (regTab) {
+          regTab.className = isReg
+            ? 'py-2 rounded-lg text-xs font-extrabold transition bg-amber-500 text-obsidian'
+            : 'py-2 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+        }
+        if (confirmWrap) confirmWrap.classList.toggle('hidden', !isReg);
+        if (confirmInp) {
+          confirmInp.required = isReg;
+          if (!isReg) confirmInp.value = '';
+        }
+        if (passInp) {
+          passInp.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+        }
+        if (submitLbl) {
+          submitLbl.textContent = isReg ? 'Create Customer Account' : 'Sign In to Dashboard';
+        }
+        setAuthError('');
+      }
+
+      function renderSavedAccountsChips() {
+        const box = document.getElementById('saved-accounts-box');
+        const list = document.getElementById('saved-accounts-list');
+        if (!box || !list) return;
+
+        const store = loadUsersStore();
+        const usernames = Object.keys(store);
+        if (!usernames.length) {
+          box.classList.add('hidden');
+          list.innerHTML = '';
+          return;
+        }
+
+        box.classList.remove('hidden');
+        list.innerHTML = usernames
+          .map(
+            (u) => `
+            <button type="button" data-pick-saved-user="${escapeHtml(u)}"
+              class="px-2.5 py-1 rounded-lg bg-obsidian hover:bg-obsidianSub border border-obsidianBorder font-mono text-[11px] font-bold text-amber-300 transition">
+              ${escapeHtml(u)}
+            </button>
+          `
+          )
+          .join('');
+      }
+
+      function showAuthScreen() {
+        currentUsername = null;
+        pendingScreenshotDraft = null;
+        activeDetailsGroupId = null;
+        try {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (err) {
+          // ignore storage error
+        }
+
+        const authEl = document.getElementById('auth-screen');
+        const dashEl = document.getElementById('dashboard-shell');
+        if (authEl) authEl.classList.remove('hidden');
+        if (dashEl) {
+          dashEl.classList.add('hidden');
+          dashEl.classList.remove('flex');
+        }
+
+        const passInp = document.getElementById('auth-password-input');
+        const confInp = document.getElementById('auth-confirm-password-input');
+        if (passInp) passInp.value = '';
+        if (confInp) confInp.value = '';
+        setAuthError('');
+        renderSavedAccountsChips();
+      }
+
+      function enterDashboardForUser(username, isNewRegistration = false) {
+        const cleanUser = normalizeUsername(username);
+        if (!isValidUsername(cleanUser)) return;
+
+        currentUsername = cleanUser;
+        try {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, cleanUser);
+        } catch (err) {
+          // ignore storage error
+        }
+
+        appState = loadUserState(cleanUser);
+        if (isNewRegistration) {
+          appState = buildFreshZeroState();
+          recordHistory('ACCOUNT', `Registered customer @${cleanUser}`, 'Started with 0 Basic & 0 Premium credits', 'emerald');
+          saveState();
+        }
+        receiverConfig = appState.receiverConfig;
+        pendingScreenshotDraft = null;
+
+        const authEl = document.getElementById('auth-screen');
+        const dashEl = document.getElementById('dashboard-shell');
+        if (authEl) authEl.classList.add('hidden');
+        if (dashEl) {
+          dashEl.classList.remove('hidden');
+          dashEl.classList.add('flex');
+        }
+
+        const setUserText = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = v;
+        };
+        setUserText('header-active-username', `@${cleanUser}`);
+        setUserText('sidebar-active-username', `@${cleanUser}`);
+        setUserText('account-current-user-label', `@${cleanUser}`);
+
+        renderAll();
+        switchTab(appState.activeTab || 'dashboard');
+        showToast(
+          isNewRegistration
+            ? `अकाउंट @${cleanUser} बन गया है! (0 Credits)`
+            : `स्वागत है @${cleanUser}!`,
+          'success'
+        );
+      }
+
+      function handleAuthFormSubmit(event) {
+        event.preventDefault();
+        setAuthError('');
+
+        const userInp = document.getElementById('auth-username-input');
+        const passInp = document.getElementById('auth-password-input');
+        const confInp = document.getElementById('auth-confirm-password-input');
+
+        const username = normalizeUsername(userInp?.value || '');
+        const password = String(passInp?.value || '');
+
+        if (!isValidUsername(username)) {
+          setAuthError('यूज़रनेम 3 से 24 अक्षरों का होना चाहिए (केवल a-z, 0-9, _ या -)।');
+          return;
+        }
+        if (password.length < 4) {
+          setAuthError('पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।');
+          return;
+        }
+
+        const store = loadUsersStore();
+        const pwHash = hashPassword(username, password);
+
+        if (authMode === 'register') {
+          const confirmPass = String(confInp?.value || '');
+          if (password !== confirmPass) {
+            setAuthError('पासवर्ड और Confirm Password मेल नहीं खा रहे हैं।');
+            return;
+          }
+          if (store[username]) {
+            setAuthError(`यूज़रनेम "@${username}" पहले से मौजूद है। कृपया Sign In चुनें।`);
+            return;
+          }
+          store[username] = {
+            username,
+            passwordHash: pwHash,
+            createdAt: new Date().toISOString(),
+          };
+          saveUsersStore(store);
+          enterDashboardForUser(username, true);
+          return;
+        }
+
+        const record = store[username];
+        if (!record) {
+          setAuthError(`यूज़रनेम "@${username}" नहीं मिला। नया खाता बनाने के लिए Create Account चुनें।`);
+          return;
+        }
+        if (record.passwordHash !== pwHash) {
+          setAuthError('गलत पासवर्ड! कृपया सही पासवर्ड दर्ज करें।');
+          return;
+        }
+
+        enterDashboardForUser(username, false);
+      }
+
+      // =======================================================================
+      // NAVIGATION, SIDEBAR, MODALS & MODE BADGES
+      // =======================================================================
+      function openMobileSidebar() {
+        document.getElementById('sidebar-nav')?.classList.remove('-translate-x-full');
+        document.getElementById('mobile-sidebar-backdrop')?.classList.remove('hidden');
+      }
+
+      function closeMobileSidebar() {
+        document.getElementById('sidebar-nav')?.classList.add('-translate-x-full');
+        document.getElementById('mobile-sidebar-backdrop')?.classList.add('hidden');
+      }
+
+      function switchTab(tabName) {
+        const target = ALL_TABS.includes(tabName) ? tabName : 'dashboard';
+        appState.activeTab = target;
+        saveState();
+
+        ALL_TABS.forEach((t) => {
+          const sec = document.getElementById(`view-${t}`);
+          if (sec) sec.classList.toggle('hidden', t !== target);
+        });
+
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          const active = btn.getAttribute('data-nav-tab') === target;
+          btn.className = active
+            ? 'nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-left bg-amber-500/15 text-amber-300 border border-amber-500/35'
+            : 'nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-left text-slate-300 hover:bg-obsidianCard hover:text-white border border-transparent';
+        });
+
+        document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-mobile-tab') === target;
+          btn.className = active
+            ? 'mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-extrabold transition text-amber-300 bg-amber-500/15'
+            : 'mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition text-slate-400 hover:text-white';
+        });
+
+        if (target === 'glory') renderGloryProgression();
+        if (target === 'transactions') renderTransactions();
+        if (target === 'history') renderHistory();
+        if (target === 'archive') renderArchive();
+        if (target === 'buy-credits') renderBuyCreditsSection();
+        if (target === 'account') renderAccountSettings();
+
+        closeMobileSidebar();
+      }
+
+      function openBuyCreditsModal() {
+        const m = document.getElementById('buy-credits-modal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        }
+      }
+
+      function closeBuyCreditsModal() {
+        const m = document.getElementById('buy-credits-modal');
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      function openGroupDetailsModal(groupId) {
+        const grp = appState.groups.find((g) => g.id === groupId);
+        if (!grp) return;
+        activeDetailsGroupId = groupId;
+
+        const titleEl = document.getElementById('details-modal-title');
+        const subEl = document.getElementById('details-modal-subtitle');
+        const statsEl = document.getElementById('details-modal-stats');
+        const logsEl = document.getElementById('details-modal-logs');
+
+        if (titleEl) titleEl.textContent = `Group ${grp.id} — Live Console`;
+        if (subEl) subEl.textContent = `Clan ID: ${grp.clanId} • Region: ${grp.region} • ${formatBotLabel(grp.bots)}`;
+
+        if (statsEl) {
+          statsEl.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-obsidian border border-obsidianBorder">
+              <div class="text-[10px] text-slate-400">Status</div>
+              <div class="font-mono font-bold text-white uppercase mt-0.5">${escapeHtml(grp.status)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-obsidian border border-obsidianBorder">
+              <div class="text-[10px] text-slate-400">Glory</div>
+              <div class="font-mono font-bold text-amber-400 mt-0.5">${Number(grp.glory || 0).toLocaleString()}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-obsidian border border-obsidianBorder">
+              <div class="text-[10px] text-slate-400">Uptime</div>
+              <div class="font-mono font-bold text-emerald-300 mt-0.5">${formatUptime(grp.uptimeSeconds)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-obsidian border border-obsidianBorder">
+              <div class="text-[10px] text-slate-400">Duration</div>
+              <div class="font-mono font-bold text-slate-200 mt-0.5">${escapeHtml(grp.duration)}</div>
+            </div>
+          `;
+        }
+
+        if (logsEl) {
+          logsEl.innerHTML = (grp.logs || [])
+            .slice(-30)
+            .map((line) => `<div class="py-0.5 border-b border-obsidianBorder/40 last:border-b-0">${escapeHtml(line)}</div>`)
+            .join('');
+        }
+
+        const m = document.getElementById('group-details-modal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        }
+      }
+
+      function closeGroupDetailsModal() {
+        activeDetailsGroupId = null;
+        const m = document.getElementById('group-details-modal');
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      function openScreenshotLightbox(txnId) {
+        const txn = appState.transactions.find((t) => t.id === txnId);
+        if (!txn || !txn.screenshotDataUrl) return;
+
+        const img = document.getElementById('lightbox-img');
+        const cap = document.getElementById('lightbox-caption');
+        if (img) img.src = txn.screenshotDataUrl;
+        if (cap) cap.textContent = `${txn.id} • ${txn.method} (${txn.amountLabel}) • ${txn.screenshotName || 'Screenshot'}`;
+
+        const m = document.getElementById('screenshot-lightbox-modal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        }
+      }
+
+      function closeScreenshotLightbox() {
+        const m = document.getElementById('screenshot-lightbox-modal');
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      function refreshModeBadge() {
+        const btn = document.getElementById('mode-toggle-btn');
+        const dot = document.getElementById('mode-dot');
+        const label = document.getElementById('mode-label');
+        const isLive = appState.apiMode === 'live';
+
+        if (btn) {
+          btn.className = isLive
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border-emerald-500/35 hover:bg-emerald-500/25'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-amber-500/15 text-amber-300 border-amber-500/35 hover:bg-amber-500/25';
+        }
+        if (dot) {
+          dot.className = isLive
+            ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot'
+            : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot';
+        }
+        if (label) {
+          label.textContent = isLive ? 'Live API' : 'Demo Mode';
+        }
+      }
+
+      function toggleApiMode() {
+        appState.apiMode = appState.apiMode === 'live' ? 'demo' : 'live';
+        saveState();
+        refreshModeBadge();
+        showToast(
+          appState.apiMode === 'live' ? 'Live API मोड सक्रिय हो गया है।' : 'Demo Mode सक्रिय हो गया है।',
+          'info'
+        );
+      }
+
+      function refreshCreditsUI() {
+        const basic = Math.max(0, Number(appState.credits.basic || 0));
+        const premium = Math.max(0, Number(appState.credits.premium || 0));
+        const activeCount = appState.groups.length;
+        const totalGlory = appState.groups.reduce((sum, g) => sum + Number(g.glory || 0), 0);
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        };
+
+        setText('header-basic-credits', basic);
+        setText('header-premium-credits', premium);
+        setText('kpi-basic-credits', basic);
+        setText('kpi-premium-credits', premium);
+        setText('kpi-active-groups', activeCount);
+        setText('kpi-total-glory', totalGlory.toLocaleString());
+        setText('sidebar-archive-count', appState.archivedGroups.length);
+      }
+
+      function refreshAdminUI() {
+        const unlocked = Boolean(appState.adminUnlocked);
+        const sidePill = document.getElementById('sidebar-admin-status-pill');
+        const accBadge = document.getElementById('account-admin-badge');
+        const unlockedActions = document.getElementById('admin-unlocked-actions');
+        const txnBadge = document.getElementById('txn-admin-status-badge');
+
+        if (sidePill) {
+          sidePill.textContent = unlocked ? 'Admin Open' : 'Admin Locked';
+          sidePill.className = unlocked
+            ? 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold'
+            : 'px-1.5 py-0.5 rounded bg-obsidianSub text-slate-400 text-[10px] font-bold';
+        }
+        if (accBadge) {
+          accBadge.textContent = unlocked ? 'UNLOCKED' : 'LOCKED';
+          accBadge.className = unlocked
+            ? 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-300 border border-obsidianBorder';
+        }
+        if (unlockedActions) {
+          unlockedActions.classList.toggle('hidden', !unlocked);
+        }
+        if (txnBadge) {
+          txnBadge.textContent = unlocked ? 'Admin Unlocked (Approve/Reject Ready)' : 'Admin Locked';
+          txnBadge.className = unlocked
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-extrabold'
+            : 'px-2.5 py-1 rounded-lg bg-obsidian border border-obsidianBorder text-[11px] font-bold text-slate-400';
+        }
+      }
+
+      // =======================================================================
+      // LAUNCH NEW GROUP & ACTIVE GROUPS ACTIONS (STRICT 4/8/12 BOT & 8H)
+      // =======================================================================
+      function normalizeBotCount(rawBots) {
+        const num = parseInt(rawBots || '4', 10);
+        if (num === 12) return 12;
+        if (num === 8) return 8;
+        return 4;
+      }
+
+      function getBotCreditCost(rawBots) {
+        const bots = normalizeBotCount(rawBots);
+        if (bots === 12) return 3;
+        if (bots === 8) return 2;
+        return 1;
+      }
+
+      function formatBotLabel(rawBots) {
+        const bots = normalizeBotCount(rawBots);
+        if (bots === 12) return '12 Bot 3 Credit';
+        if (bots === 8) return '8 Bot 2 Credit';
+        return '4 Bot 1 Credit';
+      }
+
+      function updateLaunchCostPreview() {
+        const bots = normalizeBotCount(document.getElementById('launch-bot-count')?.value || '4');
+        const label = formatBotLabel(bots);
+        const cost = getBotCreditCost(bots);
+        const el = document.getElementById('launch-cost-preview');
+        if (el) {
+          el.textContent = `Cost: ${cost} Basic Credit${cost > 1 ? 's' : ''} (8h • ${label})`;
+        }
+      }
+
+      function handleLaunchGroupSubmit(event) {
+        event.preventDefault();
+        const region = document.getElementById('launch-region')?.value || 'NP';
+        const clanId = (document.getElementById('launch-clan-id')?.value || '').trim();
+        const bots = normalizeBotCount(document.getElementById('launch-bot-count')?.value || '4');
+        const botLabel = formatBotLabel(bots);
+        const cost = getBotCreditCost(bots);
+
+        if (!clanId) {
+          showToast('कृपया वैध Clan / Guild ID दर्ज करें।', 'error');
+          return;
+        }
+        if (appState.credits.basic < cost) {
+          showToast(`अपर्याप्त Basic Credits (आवश्यक: ${cost}, उपलब्ध: ${appState.credits.basic})।`, 'error');
+          return;
+        }
+
+        appState.credits.basic -= cost;
+        const initialGlory = 150 + bots * 35;
+        const grp = {
+          id: 'GRP-' + Math.floor(1000 + Math.random() * 9000),
+          clanId,
+          region,
+          bots,
+          botLabel,
+          duration: '8h',
+          tier: 'basic',
+          cost,
+          status: 'running',
+          glory: initialGlory,
+          uptimeSeconds: 1,
+          launchedAt: Date.now(),
+          snapshots: [{ label: 'Launch', glory: initialGlory, time: 'Just now' }],
+          logs: [
+            `[LAUNCH] Group created for Clan ${clanId} (${region}, ${botLabel}, 8h)`,
+            `[CREDITS] Deducted ${cost} Basic Credit(s). Remaining: ${appState.credits.basic}`,
+            '[LIVE] Bots connected and glory farming started',
+          ],
+        };
+
+        appState.groups.unshift(grp);
+        recordHistory('LAUNCH', `Launched ${grp.id} (Clan ${clanId} • ${region})`, `${botLabel} • 8h • Cost: ${cost} Basic`, 'emerald');
+        saveState();
+        refreshCreditsUI();
+        renderActiveGroups();
+        renderGloryGroupSelector();
+        renderHistory();
+
+        const clanInput = document.getElementById('launch-clan-id');
+        if (clanInput) clanInput.value = '';
+        showToast(`ग्रुप ${grp.id} (${botLabel}) लॉन्च हो गया है! (-${cost} Basic Credit${cost > 1 ? 's' : ''})`, 'success');
+      }
+
+      function renderActiveGroups() {
+        const container = document.getElementById('active-groups-container');
+        if (!container) return;
+
+        if (!appState.groups.length) {
+          container.innerHTML = `
+            <div class="col-span-full p-8 rounded-2xl bg-obsidian border border-dashed border-obsidianBorder text-center space-y-2">
+              <div class="text-sm font-bold text-slate-300">कोई Active Group नहीं है</div>
+              <p class="text-xs text-slate-400">क्रेडिट जोड़कर या कूपन रिडीम करके ऊपर से नया गिल्ड ग्लोरी ग्रुप लॉन्च करें।</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = appState.groups
+          .map((g) => {
+            const isRunning = g.status === 'running';
+            const botText = escapeHtml(formatBotLabel(g.bots));
+            return `
+              <div class="p-4 rounded-2xl bg-obsidian border border-obsidianBorder space-y-3.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-sm font-black text-white">${escapeHtml(g.id)}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-obsidianCard border border-obsidianBorder font-mono text-[11px] font-bold text-amber-300">
+                        Clan: ${escapeHtml(g.clanId)}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-md bg-obsidianCard border border-obsidianBorder text-[11px] font-extrabold text-slate-200">
+                        ${escapeHtml(g.region)}
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-1 flex items-center gap-3 flex-wrap">
+                      <span><i class="fa-solid fa-robot text-slate-500 mr-1"></i>${botText}</span>
+                      <span><i class="fa-regular fa-clock text-slate-500 mr-1"></i>8 Hours (1 Basic Credit)</span>
+                      <span>Uptime: <strong class="font-mono text-slate-200">${formatUptime(g.uptimeSeconds)}</strong></span>
+                    </div>
+                  </div>
+
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border flex items-center gap-1.5 ${
+                    isRunning
+                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                      : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                  }">
+                    <span class="w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-emerald-400 animate-pulse-dot' : 'bg-rose-400'}"></span>
+                    ${isRunning ? 'RUNNING' : 'STOPPED'}
+                  </span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-obsidianCard border border-obsidianBorder flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-400">Glory Farmed</span>
+                  <span class="font-mono text-base font-black text-amber-400">
+                    <i class="fa-solid fa-trophy text-xs mr-1"></i>${Number(g.glory || 0).toLocaleString()}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-1 text-[11px] font-bold">
+                  <button type="button" data-group-action="restart" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-amber-300 transition">
+                    Restart
+                  </button>
+                  <button type="button" data-group-action="toggle" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder ${isRunning ? 'text-rose-300' : 'text-emerald-300'} transition">
+                    ${isRunning ? 'Stop' : 'Start'}
+                  </button>
+                  <button type="button" data-group-action="details" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-sky-300 transition">
+                    Details
+                  </button>
+                  <button type="button" data-group-action="plus8h" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-emerald-300 transition">
+                    +8h
+                  </button>
+                  <button type="button" data-group-action="refund" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-purple-300 transition">
+                    Refund
+                  </button>
+                  <button type="button" data-group-action="delete" data-group-id="${escapeHtml(g.id)}"
+                    class="py-2 px-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 transition">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function handleGroupAction(action, groupId) {
+        const idx = appState.groups.findIndex((g) => g.id === groupId);
+        if (idx === -1) return;
+        const grp = appState.groups[idx];
+
+        if (action === 'restart') {
+          grp.status = 'running';
+          grp.logs.push('[RESTART] Squad bots restarted');
+          recordHistory('RESTART', `Restarted Group ${grp.id}`, `Clan ${grp.clanId}`, 'amber');
+          showToast(`ग्रुप ${grp.id} रिस्टार्ट हो गया है।`, 'success');
+        } else if (action === 'toggle') {
+          if (grp.status === 'running') {
+            grp.status = 'stopped';
+            grp.logs.push('[STOP] Group paused');
+            recordHistory('STOP', `Stopped Group ${grp.id}`, `Clan ${grp.clanId}`, 'rose');
+            showToast(`ग्रुप ${grp.id} रोक दिया गया है।`, 'info');
+          } else {
+            grp.status = 'running';
+            grp.logs.push('[START] Group resumed');
+            recordHistory('START', `Started Group ${grp.id}`, `Clan ${grp.clanId}`, 'emerald');
+            showToast(`ग्रुप ${grp.id} शुरू हो गया है।`, 'success');
+          }
+        } else if (action === 'details') {
+          openGroupDetailsModal(grp.id);
+          return;
+        } else if (action === 'plus8h') {
+          const extendCost = getBotCreditCost(grp.bots);
+          if (appState.credits.basic < extendCost) {
+            showToast(`+8h बढ़ाने के लिए ${extendCost} Basic Credit${extendCost > 1 ? 's' : ''} चाहिए।`, 'error');
+            return;
+          }
+          appState.credits.basic -= extendCost;
+          grp.status = 'running';
+          grp.duration = grp.duration === '8h' ? '16h' : `${grp.duration} + 8h`;
+          grp.logs.push(`[+8H] Extended duration by +8h (-${extendCost} Basic Credit${extendCost > 1 ? 's' : ''})`);
+          recordHistory('EXTEND +8H', `Extended ${grp.id} by +8h`, `Clan ${grp.clanId} • -${extendCost} Basic`, 'emerald');
+          showToast(`${grp.id} का समय +8h बढ़ गया है! (-${extendCost} Basic Credit${extendCost > 1 ? 's' : ''})`, 'success');
+        } else if (action === 'refund') {
+          const refundAmt = Math.max(getBotCreditCost(grp.bots), Number(grp.cost || 0));
+          appState.credits.basic += refundAmt;
+          appState.groups.splice(idx, 1);
+          recordHistory('REFUND', `Refunded +${refundAmt} Basic Credit${refundAmt > 1 ? 's' : ''} from ${grp.id}`, `Clan ${grp.clanId}`, 'sky');
+          showToast(`${grp.id} से +${refundAmt} Basic Credit${refundAmt > 1 ? 's' : ''} रिफंड हो गया।`, 'success');
+        } else if (action === 'delete') {
+          const [archived] = appState.groups.splice(idx, 1);
+          archived.status = 'archived';
+          archived.archivedAt = 'Just now';
+          archived.logs.push('[ARCHIVE] Moved to Archive');
+          appState.archivedGroups.unshift(archived);
+          recordHistory('ARCHIVE', `Archived Group ${archived.id}`, `Clan ${archived.clanId}`, 'purple');
+          showToast(`ग्रुप ${archived.id} Archive में भेज दिया गया है।`, 'info');
+        }
+
+        saveState();
+        refreshCreditsUI();
+        renderActiveGroups();
+        renderArchive();
+        renderHistory();
+      }
+
+      // =======================================================================
+      // NPR & PKR CREDIT CALCULATOR, SCREENSHOT UPLOAD & WHATSAPP SUPPORT
+      // =======================================================================
+      function calculateCreditPrice(credits, currency = 'NPR', tier = 'basic') {
+        const qty = Math.max(1, Math.floor(Number(credits) || 1));
+        let baseAmount = 0;
+        let note = '';
+
+        if (currency === 'PKR') {
+          if (qty === 1) {
+            baseAmount = 550;
+            note = '1 Credit = PKR 550';
+          } else if (qty === 2) {
+            baseAmount = 1000;
+            note = '2 Credits = PKR 1,000 (Save PKR 100)';
+          } else {
+            baseAmount = 1000 + (qty - 2) * 500;
+            note = `2 Credits (1,000) + ${qty - 2} × PKR 500`;
+          }
+        } else {
+          if (qty === 1) {
+            baseAmount = 250;
+            note = '1 Credit = NPR 250';
+          } else if (qty === 2) {
+            baseAmount = 450;
+            note = '2 Credits = NPR 450 (Save NPR 50)';
+          } else {
+            baseAmount = 450 + (qty - 2) * 225;
+            note = `2 Credits (450) + ${qty - 2} × NPR 225`;
+          }
+        }
+
+        const mult = tier === 'premium' ? 1.25 : 1;
+        const amount = Math.round(baseAmount * mult);
+        if (tier === 'premium') note += ' • Premium (+25%)';
+
+        return {
+          qty,
+          currency,
+          tier,
+          amount,
+          formatted: `${currency} ${amount.toLocaleString()}`,
+          note,
+        };
+      }
+
+      function renderBuyCreditsSection() {
+        const curr = appState.paymentCurrency === 'PKR' ? 'PKR' : 'NPR';
+        const tier = appState.selectedCreditTier === 'premium' ? 'premium' : 'basic';
+        const qty = Math.max(1, Number(appState.selectedCreditQty || 2));
+
+        document.querySelectorAll('.currency-toggle-btn').forEach((btn) => {
+          const isCur = btn.getAttribute('data-currency') === curr;
+          btn.className = isCur
+            ? 'currency-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5 bg-amber-500 text-obsidian'
+            : 'currency-toggle-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        });
+
+        const pkgCurrLabel = document.getElementById('pkg-currency-label');
+        const calcCurrBadge = document.getElementById('calc-currency-badge');
+        if (pkgCurrLabel) pkgCurrLabel.textContent = curr;
+        if (calcCurrBadge) calcCurrBadge.textContent = curr;
+
+        const pkgGrid = document.getElementById('credit-packages-grid');
+        if (pkgGrid) {
+          pkgGrid.innerHTML = [1, 2, 5, 10]
+            .map((pQty) => {
+              const calc = calculateCreditPrice(pQty, curr, tier);
+              const selected = qty === pQty;
+              return `
+                <button type="button" data-select-pkg="${pQty}"
+                  class="p-3 rounded-xl border text-left transition ${
+                    selected
+                      ? 'bg-amber-500/15 border-amber-500 text-white'
+                      : 'bg-obsidian border-obsidianBorder text-slate-200 hover:border-slate-600'
+                  }">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold">${pQty} Credit${pQty > 1 ? 's' : ''}</span>
+                    ${selected ? '<span class="text-[10px] font-extrabold text-amber-300">Selected</span>' : ''}
+                  </div>
+                  <div class="font-mono text-sm font-black text-amber-400 mt-1">${escapeHtml(calc.formatted)}</div>
+                  <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(calc.note)}</div>
+                </button>
+              `;
+            })
+            .join('');
+        }
+
+        const qtyInp = document.getElementById('custom-credit-qty');
+        const tierSel = document.getElementById('custom-credit-tier');
+        if (qtyInp && document.activeElement !== qtyInp) qtyInp.value = qty;
+        if (tierSel) tierSel.value = tier;
+
+        const activeCalc = calculateCreditPrice(qty, curr, tier);
+        const totalEl = document.getElementById('calc-total-price');
+        const noteEl = document.getElementById('calc-breakdown-note');
+        const pillEl = document.getElementById('selected-order-summary-pill');
+
+        if (totalEl) totalEl.textContent = activeCalc.formatted;
+        if (noteEl) noteEl.textContent = activeCalc.note;
+        if (pillEl) pillEl.textContent = `${qty} Cr • ${activeCalc.formatted}`;
+
+        const esewaCard = document.getElementById('gateway-card-esewa');
+        const jazzCard = document.getElementById('gateway-card-jazzcash');
+        const esewaBadge = document.getElementById('badge-method-eSewa');
+        const jazzBadge = document.getElementById('badge-method-JazzCash');
+
+        const isEsewa = appState.paymentMethod === 'eSewa';
+        const isJazz = appState.paymentMethod === 'JazzCash';
+
+        if (esewaCard) {
+          esewaCard.className = `gateway-select-card cursor-pointer p-4 rounded-2xl bg-obsidian border-2 transition space-y-2.5 ${
+            isEsewa ? 'border-emerald-500 shadow-lg shadow-emerald-500/10' : 'border-obsidianBorder hover:border-slate-600'
+          }`;
+        }
+        if (jazzCard) {
+          jazzCard.className = `gateway-select-card cursor-pointer p-4 rounded-2xl bg-obsidian border-2 transition space-y-2.5 ${
+            isJazz ? 'border-rose-500 shadow-lg shadow-rose-500/10' : 'border-obsidianBorder hover:border-slate-600'
+          }`;
+        }
+        if (esewaBadge) {
+          esewaBadge.textContent = isEsewa ? 'Selected' : 'Select';
+          esewaBadge.className = isEsewa
+            ? 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-emerald-500/20 text-emerald-300'
+            : 'text-[10px] px-2 py-0.5 rounded-full font-bold bg-obsidianSub text-slate-400';
+        }
+        if (jazzBadge) {
+          jazzBadge.textContent = isJazz ? 'Selected' : 'Select';
+          jazzBadge.className = isJazz
+            ? 'text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-rose-500/20 text-rose-300'
+            : 'text-[10px] px-2 py-0.5 rounded-full font-bold bg-obsidianSub text-slate-400';
+        }
+
+        const setText = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = v;
+        };
+        setText('display-esewa-name', receiverConfig.esewaName || DEFAULT_RECEIVER_CONFIG.esewaName);
+        setText('display-esewa-number', receiverConfig.esewaNumber || DEFAULT_RECEIVER_CONFIG.esewaNumber);
+        setText('display-jazzcash-name', receiverConfig.jazzcashName || DEFAULT_RECEIVER_CONFIG.jazzcashName);
+        setText('display-jazzcash-number', receiverConfig.jazzcashNumber || DEFAULT_RECEIVER_CONFIG.jazzcashNumber);
+      }
+
+      function processScreenshotFile(file, fallbackName = null) {
+        if (!file) return;
+        const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          showToast('कृपया केवल PNG, JPG या WEBP स्क्रीनशॉट फ़ाइल चुनें।', 'error');
+          return;
+        }
+        if (file.size > 3 * 1024 * 1024) {
+          showToast('स्क्रीनशॉट 3 MB से छोटा होना चाहिए।', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const kb = Math.max(1, Math.round(file.size / 1024));
+          pendingScreenshotDraft = {
+            name: file.name || fallbackName || 'payment_screenshot.png',
+            sizeLabel: `${kb} KB`,
+            dataUrl: String(reader.result || ''),
+          };
+          renderScreenshotPreview();
+          showToast('पेमेंट स्क्रीनशॉट जुड़ गया है!', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearScreenshotDraft() {
+        pendingScreenshotDraft = null;
+        const inp = document.getElementById('screenshot-file-input');
+        if (inp) inp.value = '';
+        renderScreenshotPreview();
+      }
+
+      function renderScreenshotPreview() {
+        const emptyEl = document.getElementById('screenshot-empty-state');
+        const prevEl = document.getElementById('screenshot-preview-state');
+        const imgEl = document.getElementById('screenshot-preview-img');
+        const metaEl = document.getElementById('screenshot-file-meta');
+        if (!emptyEl || !prevEl) return;
+
+        if (pendingScreenshotDraft && pendingScreenshotDraft.dataUrl) {
+          emptyEl.classList.add('hidden');
+          prevEl.classList.remove('hidden');
+          if (imgEl) imgEl.src = pendingScreenshotDraft.dataUrl;
+          if (metaEl) metaEl.textContent = `${pendingScreenshotDraft.name} (${pendingScreenshotDraft.sizeLabel})`;
+        } else {
+          emptyEl.classList.remove('hidden');
+          prevEl.classList.add('hidden');
+          if (imgEl) imgEl.src = '';
+          if (metaEl) metaEl.textContent = '';
+        }
+      }
+
+      function handleSubmitScreenshotOrder() {
+        if (!pendingScreenshotDraft || !pendingScreenshotDraft.dataUrl) {
+          showToast('कृपया पहले पेमेंट का Screenshot अपलोड या पेस्ट करें।', 'error');
+          return;
+        }
+
+        const curr = appState.paymentCurrency === 'PKR' ? 'PKR' : 'NPR';
+        const tier = appState.selectedCreditTier === 'premium' ? 'premium' : 'basic';
+        const qty = Math.max(1, Number(appState.selectedCreditQty || 2));
+        const calc = calculateCreditPrice(qty, curr, tier);
+        const method = appState.paymentMethod || (curr === 'PKR' ? 'JazzCash' : 'eSewa');
+
+        const txnId = 'TXN-' + Math.floor(1000 + Math.random() * 9000);
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        appState.transactions.unshift({
+          id: txnId,
+          type: 'Screenshot Order',
+          method,
+          currency: curr,
+          amountLabel: calc.formatted,
+          credits: qty,
+          tier,
+          status: 'PENDING',
+          createdAt: `Today, ${nowTime}`,
+          screenshotName: pendingScreenshotDraft.name,
+          screenshotDataUrl: pendingScreenshotDraft.dataUrl,
+        });
+
+        recordHistory('SCREENSHOT', `Submitted Order ${txnId}`, `${method} • ${calc.formatted} (${qty} ${tier})`, 'amber');
+        saveState();
+        clearScreenshotDraft();
+        renderTransactions();
+        renderHistory();
+        switchTab('transactions');
+        showToast(`ऑर्डर ${txnId} सबमिट हो गया है!`, 'success');
+      }
+
+      // Synced WhatsApp Support
+      function normalizeDigits(raw) {
+        return String(raw || '').replace(/[^\d]/g, '');
+      }
+
+      function getSupportMessage(topic = 'general') {
+        const curr = appState.paymentCurrency === 'PKR' ? 'PKR' : 'NPR';
+        const qty = Math.max(1, Number(appState.selectedCreditQty || 2));
+        const tier = appState.selectedCreditTier === 'premium' ? 'premium' : 'basic';
+        const calc = calculateCreditPrice(qty, curr, tier);
+        const userTag = currentUsername ? ` (@${currentUsername})` : '';
+
+        if (topic === 'topup') {
+          return `नमस्ते FF GLORY NP सपोर्ट${userTag}, मुझे क्रेडिट टॉप-अप व स्क्रीनशॉट वेरिफिकेशन में मदद चाहिए (${qty} ${tier} credits • ${calc.formatted} via ${appState.paymentMethod})।`;
+        }
+        if (topic === 'glory') {
+          return `नमस्ते FF GLORY NP सपोर्ट${userTag}, मुझे अपने गिल्ड / ग्लोरी ग्रुप के संबंध में सहायता चाहिए।`;
+        }
+        if (topic === 'api') {
+          return `नमस्ते FF GLORY NP सपोर्ट${userTag}, मुझे API Key / अकाउंट के संबंध में सहायता चाहिए।`;
+        }
+        return `नमस्ते FF GLORY NP कस्टमर सपोर्ट${userTag}, मुझे सहायता चाहिए।`;
+      }
+
+      function buildWhatsAppLink(phoneRaw, messageText) {
+        const digits = normalizeDigits(phoneRaw);
+        if (digits.length < 8) return null;
+        return `https://wa.me/${digits}?text=${encodeURIComponent(messageText)}`;
+      }
+
+      function syncWhatsAppInputs(newVal, sourceId = '') {
+        receiverConfig.whatsappNumber = String(newVal || '').trim();
+        const buyInp = document.getElementById('buy-whatsapp-number-input');
+        const accInp = document.getElementById('receiver-whatsapp-input');
+        if (buyInp && sourceId !== 'buy-whatsapp-number-input' && document.activeElement !== buyInp) {
+          buyInp.value = receiverConfig.whatsappNumber;
+        }
+        if (accInp && sourceId !== 'receiver-whatsapp-input' && document.activeElement !== accInp) {
+          accInp.value = receiverConfig.whatsappNumber;
+        }
+        saveState();
+        refreshWhatsAppUI();
+      }
+
+      function refreshWhatsAppUI() {
+        const raw = (receiverConfig.whatsappNumber || '').trim();
+        const valid = normalizeDigits(raw).length >= 8;
+
+        const buyInp = document.getElementById('buy-whatsapp-number-input');
+        const accInp = document.getElementById('receiver-whatsapp-input');
+        if (buyInp && document.activeElement !== buyInp) buyInp.value = raw;
+        if (accInp && document.activeElement !== accInp) accInp.value = raw;
+
+        const badge = document.getElementById('buy-whatsapp-status-badge');
+        if (badge) {
+          badge.textContent = valid ? `Active: ${raw}` : 'Not set yet — enter your number below';
+          badge.className = valid ? 'text-[11px] font-mono font-bold text-emerald-300' : 'text-[11px] text-slate-400';
+        }
+
+        const headerLabel = document.getElementById('header-support-number-label');
+        if (headerLabel) headerLabel.textContent = valid ? raw : 'सेट नहीं';
+
+        document.querySelectorAll('[data-support-number-display]').forEach((el) => {
+          el.textContent = valid ? raw : 'सेट नहीं है';
+        });
+
+        document.querySelectorAll('[data-support-wa-href]').forEach((a) => {
+          const topic = a.getAttribute('data-support-topic') || 'general';
+          const url = buildWhatsAppLink(raw, getSupportMessage(topic));
+          a.setAttribute('href', url || '#buy-credits');
+        });
+      }
+
+      function triggerSupportChat(topic = 'general') {
+        const raw = (receiverConfig.whatsappNumber || '').trim();
+        const url = buildWhatsAppLink(raw, getSupportMessage(topic));
+        if (!url) {
+          switchTab('buy-credits');
+          document.getElementById('buy-whatsapp-number-input')?.focus();
+          showToast('पहले कृपया Merchant & Support WhatsApp नंबर डालें और सेव करें।', 'error');
+          return false;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return true;
+      }
+
+      function handleSendOrderOnWhatsApp() {
+        const raw = (receiverConfig.whatsappNumber || '').trim();
+        const curr = appState.paymentCurrency === 'PKR' ? 'PKR' : 'NPR';
+        const tier = appState.selectedCreditTier === 'premium' ? 'premium' : 'basic';
+        const qty = Math.max(1, Number(appState.selectedCreditQty || 2));
+        const calc = calculateCreditPrice(qty, curr, tier);
+        const method = appState.paymentMethod || (curr === 'PKR' ? 'JazzCash' : 'eSewa');
+
+        const receiverAcc =
+          method === 'JazzCash'
+            ? `${receiverConfig.jazzcashName} (${receiverConfig.jazzcashNumber})`
+            : `${receiverConfig.esewaName} (${receiverConfig.esewaNumber})`;
+
+        const text = [
+          `नमस्ते, मैंने FF GLORY NP क्रेडिट के लिए पेमेंट किया है${currentUsername ? ` (@${currentUsername})` : ''}:`,
+          `• Credits: ${qty} (${tier.toUpperCase()})`,
+          `• Amount: ${calc.formatted}`,
+          `• Method: ${method} -> ${receiverAcc}`,
+          `• Screenshot: ${pendingScreenshotDraft ? pendingScreenshotDraft.name : 'चैट में अभी भेज रहा/रही हूँ'}`,
+        ].join('\n');
+
+        const url = buildWhatsAppLink(raw, text);
+        if (!url) {
+          document.getElementById('buy-whatsapp-number-input')?.focus();
+          showToast('पहले Merchant WhatsApp नंबर डालकर Save WhatsApp दबाएँ।', 'error');
+          return;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // =======================================================================
+      // COUPONS, TRANSACTIONS, ADMIN APPROVE/REJECT, GLORY, HISTORY & ARCHIVE
+      // =======================================================================
+      function handleRedeemCouponSubmit(event) {
+        event.preventDefault();
+        const inp = document.getElementById('redeem-coupon-input');
+        const code = (inp?.value || '').trim().toUpperCase();
+        if (!code) return;
+
+        const coupon = appState.coupons.find((c) => c.code.toUpperCase() === code);
+        if (!coupon) {
+          showToast(`कूपन "${code}" नहीं मिला।`, 'error');
+          return;
+        }
+        if (coupon.status !== 'active') {
+          showToast(`कूपन "${code}" पहले से ${coupon.status} है।`, 'error');
+          return;
+        }
+
+        if (coupon.tier === 'premium') {
+          appState.credits.premium += Number(coupon.amount || 0);
+        } else {
+          appState.credits.basic += Number(coupon.amount || 0);
+        }
+
+        coupon.status = 'redeemed';
+        recordHistory('COUPON REDEEM', `Redeemed ${coupon.code}`, `+${coupon.amount} ${coupon.tier.toUpperCase()}`, 'emerald');
+        saveState();
+        refreshCreditsUI();
+        renderCoupons();
+        renderHistory();
+        if (inp) inp.value = '';
+        showToast(`कूपन ${coupon.code} रिडीम हुआ! +${coupon.amount} ${coupon.tier} credits`, 'success');
+      }
+
+      function handleCreateCouponSubmit(event) {
+        event.preventDefault();
+        const tier = document.getElementById('create-coupon-tier')?.value === 'premium' ? 'premium' : 'basic';
+        const amount = Math.max(
+          1,
+          Math.min(500, parseInt(document.getElementById('create-coupon-amount')?.value || '1', 10) || 1)
+        );
+
+        if (appState.credits[tier] < amount) {
+          showToast(`अपर्याप्त ${tier} credits (उपलब्ध: ${appState.credits[tier]})।`, 'error');
+          return;
+        }
+
+        appState.credits[tier] -= amount;
+        const code = `${tier === 'premium' ? 'VIP' : 'NP'}-${amount}C-${Math.floor(1000 + Math.random() * 9000)}`;
+        appState.coupons.unshift({
+          code,
+          tier,
+          amount,
+          status: 'active',
+          source: 'Created by You',
+          createdAt: 'Just now',
+        });
+
+        recordHistory('COUPON CREATE', `Created Coupon ${code}`, `${amount} ${tier.toUpperCase()} Credits`, 'amber');
+        saveState();
+        refreshCreditsUI();
+        renderCoupons();
+        renderHistory();
+        showToast(`कूपन ${code} बन गया है!`, 'success');
+      }
+
+      function handleCancelCouponRefund(code) {
+        const coupon = appState.coupons.find((c) => c.code === code);
+        if (!coupon || coupon.status !== 'active') return;
+
+        coupon.status = 'cancelled';
+        if (coupon.tier === 'premium') {
+          appState.credits.premium += Number(coupon.amount || 0);
+        } else {
+          appState.credits.basic += Number(coupon.amount || 0);
+        }
+
+        recordHistory('COUPON CANCEL', `Cancelled ${coupon.code}`, `Refunded +${coupon.amount} ${coupon.tier.toUpperCase()}`, 'sky');
+        saveState();
+        refreshCreditsUI();
+        renderCoupons();
+        renderHistory();
+        showToast(`कूपन ${coupon.code} कैंसिल हुआ और क्रेडिट वापस मिल गए।`, 'success');
+      }
+
+      function renderCoupons() {
+        const container = document.getElementById('coupons-list-container');
+        const badge = document.getElementById('coupons-count-badge');
+        if (badge) badge.textContent = `${appState.coupons.length} Coupons`;
+        if (!container) return;
+
+        if (!appState.coupons.length) {
+          container.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">कोई कूपन नहीं है।</div>`;
+          return;
+        }
+
+        container.innerHTML = appState.coupons
+          .map((c) => {
+            const isActive = c.status === 'active';
+            const cls = isActive
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              : c.status === 'redeemed'
+                ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+            return `
+              <div class="p-3.5 rounded-xl bg-obsidian border border-obsidianBorder flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-sm font-black text-amber-300">${escapeHtml(c.code)}</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-obsidianCard border border-obsidianBorder text-white">
+                      +${c.amount} ${escapeHtml(c.tier.toUpperCase())}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${cls}">
+                      ${escapeHtml(String(c.status).toUpperCase())}
+                    </span>
+                  </div>
+                  <div class="text-[11px] text-slate-400">
+                    ${escapeHtml(c.source || 'Promo')} • ${escapeHtml(c.createdAt || '')}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-copy-coupon="${escapeHtml(c.code)}"
+                    class="px-2.5 py-1.5 rounded-lg bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-[11px] font-bold text-slate-200 transition">
+                    Copy
+                  </button>
+                  ${
+                    isActive
+                      ? `<button type="button" data-cancel-coupon="${escapeHtml(c.code)}"
+                          class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-bold text-rose-300 transition">
+                          Cancel &amp; Refund
+                        </button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderTransactions() {
+        const container = document.getElementById('transactions-list-container');
+        if (!container) return;
+
+        if (!appState.transactions.length) {
+          container.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">अभी तक कोई Transaction या Screenshot सबमिशन नहीं है।</div>`;
+          return;
+        }
+
+        const unlocked = Boolean(appState.adminUnlocked);
+
+        container.innerHTML = appState.transactions
+          .map((txn) => {
+            const st = String(txn.status || 'PENDING').toUpperCase();
+            const isApproved = st === 'APPROVED';
+            const isRejected = st === 'REJECTED';
+            const statusCls = isApproved
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              : isRejected
+                ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+
+            return `
+              <div class="p-3.5 sm:p-4 rounded-2xl bg-obsidian border border-obsidianBorder flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  ${
+                    txn.screenshotDataUrl
+                      ? `<button type="button" data-view-proof="${escapeHtml(txn.id)}"
+                          class="w-16 h-14 rounded-xl overflow-hidden border border-obsidianBorder bg-obsidianCard shrink-0 group">
+                          <img src="${txn.screenshotDataUrl}" alt="Screenshot" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                        </button>`
+                      : `<div class="w-16 h-14 rounded-xl bg-obsidianCard border border-obsidianBorder flex items-center justify-center text-slate-500 shrink-0">
+                          <i class="fa-regular fa-image"></i>
+                        </div>`
+                  }
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-xs sm:text-sm font-black text-white">${escapeHtml(txn.id)}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-obsidianCard border border-obsidianBorder text-[11px] font-bold text-amber-300">
+                        ${escapeHtml(txn.method)} • ${escapeHtml(txn.amountLabel)}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${statusCls}">
+                        ${escapeHtml(st)}
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 truncate">
+                      ${txn.credits} ${escapeHtml(txn.tier || 'basic')} credits • ${escapeHtml(txn.createdAt || '')}
+                      ${txn.screenshotName ? ` • <span class="font-mono text-slate-300">${escapeHtml(txn.screenshotName)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 self-end md:self-center shrink-0">
+                  ${
+                    txn.screenshotDataUrl
+                      ? `<button type="button" data-view-proof="${escapeHtml(txn.id)}"
+                          class="px-3 py-1.5 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-sky-300 transition">
+                          <i class="fa-regular fa-eye mr-1"></i>View Proof
+                        </button>`
+                      : ''
+                  }
+                  ${
+                    unlocked && !isApproved
+                      ? `<button type="button" data-approve-txn="${escapeHtml(txn.id)}"
+                          class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-extrabold transition">
+                          Approve (+${txn.credits})
+                        </button>`
+                      : ''
+                  }
+                  ${
+                    unlocked && !isRejected
+                      ? `<button type="button" data-reject-txn="${escapeHtml(txn.id)}"
+                          class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 transition">
+                          Reject
+                        </button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function handleApproveTxn(txnId) {
+        if (!appState.adminUnlocked) {
+          showToast('पहले API Key & Account टैब से Admin पासवर्ड डालकर अनलॉक करें।', 'error');
+          return;
+        }
+        const txn = appState.transactions.find((t) => t.id === txnId);
+        if (!txn || txn.status === 'APPROVED') return;
+
+        txn.status = 'APPROVED';
+        const tier = txn.tier === 'premium' ? 'premium' : 'basic';
+        const qty = Math.max(1, Number(txn.credits || 1));
+        appState.credits[tier] = Number(appState.credits[tier] || 0) + qty;
+
+        recordHistory('APPROVED', `Approved ${txn.id} (+${qty} ${tier.toUpperCase()})`, `${txn.method} • ${txn.amountLabel}`, 'emerald');
+        saveState();
+        refreshCreditsUI();
+        renderTransactions();
+        renderHistory();
+        showToast(`ऑर्डर ${txn.id} APPROVED हुआ और +${qty} ${tier} credits जुड़ गए!`, 'success');
+      }
+
+      function handleRejectTxn(txnId) {
+        if (!appState.adminUnlocked) {
+          showToast('पहले API Key & Account टैब से Admin पासवर्ड डालकर अनलॉक करें।', 'error');
+          return;
+        }
+        const txn = appState.transactions.find((t) => t.id === txnId);
+        if (!txn || txn.status === 'REJECTED') return;
+
+        txn.status = 'REJECTED';
+        recordHistory('REJECTED', `Rejected ${txn.id}`, `${txn.method} • ${txn.amountLabel}`, 'rose');
+        saveState();
+        renderTransactions();
+        renderHistory();
+        showToast(`ऑर्डर ${txn.id} REJECT कर दिया गया।`, 'info');
+      }
+
+      function renderGloryGroupSelector() {
+        const sel = document.getElementById('glory-group-selector');
+        if (!sel) return;
+        const all = [...appState.groups, ...appState.archivedGroups];
+        if (!all.length) {
+          sel.innerHTML = `<option value="">No Groups</option>`;
+          return;
+        }
+        const prev = sel.value;
+        sel.innerHTML = all.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.id)} (Clan ${escapeHtml(g.clanId)} • ${escapeHtml(g.region)})</option>`).join('');
+        if (prev && all.some((g) => g.id === prev)) sel.value = prev;
+      }
+
+      function renderGloryProgression() {
+        renderGloryGroupSelector();
+        const sel = document.getElementById('glory-group-selector');
+        const barsEl = document.getElementById('glory-chart-bars');
+        const listEl = document.getElementById('glory-snapshots-list');
+        if (!barsEl || !listEl) return;
+
+        const all = [...appState.groups, ...appState.archivedGroups];
+        const grp = all.find((g) => g.id === sel?.value);
+        if (!grp) {
+          barsEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-8">कोई ग्लोरी डेटा उपलब्ध नहीं है — ग्रुप लॉन्च होने पर यहाँ Glory Progression दिखेगा।</div>`;
+          listEl.innerHTML = '';
+          return;
+        }
+
+        const snaps = grp.snapshots && grp.snapshots.length ? grp.snapshots : [{ label: 'Current', glory: grp.glory || 0, time: 'Live' }];
+        const maxGlory = Math.max(100, ...snaps.map((s) => Number(s.glory || 0)));
+
+        barsEl.innerHTML = snaps
+          .slice(-6)
+          .map((s) => {
+            const pct = Math.max(12, Math.min(100, Math.round((Number(s.glory || 0) / maxGlory) * 100)));
+            return `
+              <div class="flex flex-col items-center gap-2">
+                <span class="font-mono text-xs font-extrabold text-amber-300">${Number(s.glory || 0).toLocaleString()}</span>
+                <div class="w-full h-24 rounded-xl bg-obsidianCard border border-obsidianBorder flex items-end p-1.5">
+                  <div class="w-full rounded-lg bg-gradient-to-t from-amber-500 to-yellow-300 transition-all duration-300" style="height: ${pct}%"></div>
+                </div>
+                <div class="text-center">
+                  <div class="text-[11px] font-bold text-white">${escapeHtml(s.label)}</div>
+                  <div class="text-[10px] font-mono text-slate-400">${escapeHtml(s.time)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.innerHTML = snaps
+          .map(
+            (s) => `
+            <div class="p-3 rounded-xl bg-obsidian border border-obsidianBorder flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="font-bold text-white">${escapeHtml(s.label)}</span>
+                <span class="text-slate-400">• ${escapeHtml(s.time)}</span>
+              </div>
+              <span class="font-mono font-extrabold text-amber-300">${Number(s.glory || 0).toLocaleString()} Glory</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function handleCaptureSnapshot() {
+        const gid = document.getElementById('glory-group-selector')?.value;
+        const grp = [...appState.groups, ...appState.archivedGroups].find((g) => g.id === gid);
+        if (!grp) {
+          showToast('स्नैपशॉट लेने के लिए कोई ग्रुप चुनें।', 'error');
+          return;
+        }
+        const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        grp.snapshots = grp.snapshots || [];
+        grp.snapshots.push({ label: `Snap #${grp.snapshots.length + 1}`, glory: Number(grp.glory || 0), time: t });
+        saveState();
+        renderGloryProgression();
+        showToast(`${grp.id} का Glory Snapshot सेव हो गया।`, 'success');
+      }
+
+      function renderHistory() {
+        const container = document.getElementById('history-list-container');
+        const badge = document.getElementById('history-count-badge');
+        if (badge) badge.textContent = `${appState.history.length} Events`;
+        if (!container) return;
+
+        if (!appState.history.length) {
+          container.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">कोई हिस्ट्री लॉग उपलब्ध नहीं है।</div>`;
+          return;
+        }
+
+        const tones = {
+          emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          sky: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+          rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        };
+
+        container.innerHTML = appState.history
+          .map(
+            (item) => `
+            <div class="p-3 rounded-xl bg-obsidian border border-obsidianBorder flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-extrabold border shrink-0 ${tones[item.tone] || tones.amber}">
+                  ${escapeHtml(item.action)}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-bold text-white truncate">${escapeHtml(item.title)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.detail)}</div>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 shrink-0">${escapeHtml(item.time)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderArchive() {
+        const container = document.getElementById('archive-groups-container');
+        if (!container) return;
+
+        if (!appState.archivedGroups.length) {
+          container.innerHTML = `<div class="col-span-full p-8 rounded-2xl bg-obsidian border border-dashed border-obsidianBorder text-center text-xs text-slate-400">Archive में अभी कोई ग्रुप नहीं है।</div>`;
+          return;
+        }
+
+        container.innerHTML = appState.archivedGroups
+          .map(
+            (arch) => `
+            <div class="p-4 rounded-2xl bg-obsidian border border-obsidianBorder space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-sm font-black text-white">${escapeHtml(arch.id)}</span>
+                    <span class="px-2 py-0.5 rounded bg-obsidianCard border border-obsidianBorder font-mono text-[11px] text-slate-300">
+                      Clan: ${escapeHtml(arch.clanId)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-obsidianCard border border-obsidianBorder text-[11px] text-slate-400">
+                      ${escapeHtml(arch.region)}
+                    </span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">
+                    Glory Farmed: <span class="font-mono font-bold text-amber-300">${Number(arch.glory || 0).toLocaleString()}</span> • ${escapeHtml(arch.archivedAt || '')}
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-500/15 text-purple-300 border border-purple-500/30 uppercase">
+                  ${escapeHtml(arch.status || 'archived')}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" data-restore-id="${escapeHtml(arch.id)}" data-restore-plus8h="0"
+                  class="px-3 py-1.5 rounded-xl bg-obsidianCard hover:bg-obsidianSub border border-obsidianBorder text-xs font-bold text-white transition">
+                  Restore Group
+                </button>
+                <button type="button" data-restore-id="${escapeHtml(arch.id)}" data-restore-plus8h="1"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-extrabold text-emerald-300 transition">
+                  Restore +8h (-1 Basic)
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function handleRestoreArchived(groupId, plus8h) {
+        const idx = appState.archivedGroups.findIndex((g) => g.id === groupId);
+        if (idx === -1) return;
+
+        if (plus8h) {
+          if (appState.credits.basic < 1) {
+            showToast('Restore +8h के लिए कम से कम 1 Basic Credit चाहिए।', 'error');
+            return;
+          }
+          appState.credits.basic -= 1;
+        }
+
+        const [grp] = appState.archivedGroups.splice(idx, 1);
+        grp.status = 'running';
+        grp.logs.push(plus8h ? '[RESTORE +8H] Restored & extended +8h' : '[RESTORE] Restored from Archive');
+        appState.groups.unshift(grp);
+
+        recordHistory(plus8h ? 'RESTORE +8H' : 'RESTORE', `Restored ${grp.id}`, plus8h ? 'Extended +8h (-1 Basic)' : 'Active', 'emerald');
+        saveState();
+        refreshCreditsUI();
+        renderActiveGroups();
+        renderArchive();
+        renderHistory();
+        switchTab('dashboard');
+        showToast(`ग्रुप ${grp.id} दोबारा Active Groups में आ गया है।`, 'success');
+      }
+
+      function renderAccountSettings() {
+        const keyInp = document.getElementById('account-api-key-input');
+        const urlInp = document.getElementById('account-base-url-input');
+        if (keyInp) keyInp.value = appState.apiKey || '';
+        if (urlInp) urlInp.value = appState.apiBaseUrl || 'https://ffglory.pro';
+
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.value = v || '';
+        };
+        setVal('receiver-esewa-name', receiverConfig.esewaName);
+        setVal('receiver-esewa-number', receiverConfig.esewaNumber);
+        setVal('receiver-jazzcash-name', receiverConfig.jazzcashName);
+        setVal('receiver-jazzcash-number', receiverConfig.jazzcashNumber);
+        setVal('receiver-whatsapp-input', receiverConfig.whatsappNumber);
+      }
+
+      function renderAll() {
+        refreshModeBadge();
+        refreshAdminUI();
+        refreshCreditsUI();
+        updateLaunchCostPreview();
+        renderActiveGroups();
+        renderBuyCreditsSection();
+        renderScreenshotPreview();
+        refreshWhatsAppUI();
+        renderCoupons();
+        renderTransactions();
+        renderGloryProgression();
+        renderHistory();
+        renderArchive();
+        renderAccountSettings();
+      }
+
+      // =======================================================================
+      // CENTRALIZED DOM EVENT WIRING
+      // =======================================================================
+      function bindAllEvents() {
+        // Auth Screen Events
+        document.getElementById('auth-tab-login')?.addEventListener('click', () => switchAuthMode('login'));
+        document.getElementById('auth-tab-register')?.addEventListener('click', () => switchAuthMode('register'));
+        document.getElementById('auth-form')?.addEventListener('submit', handleAuthFormSubmit);
+        document.getElementById('auth-toggle-pass-btn')?.addEventListener('click', () => {
+          const inp = document.getElementById('auth-password-input');
+          const icon = document.getElementById('auth-pass-eye');
+          if (!inp) return;
+          if (inp.type === 'password') {
+            inp.type = 'text';
+            if (icon) icon.className = 'fa-regular fa-eye-slash';
+          } else {
+            inp.type = 'password';
+            if (icon) icon.className = 'fa-regular fa-eye';
+          }
+        });
+        document.getElementById('saved-accounts-list')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-pick-saved-user]');
+          if (!btn) return;
+          const uInp = document.getElementById('auth-username-input');
+          const pInp = document.getElementById('auth-password-input');
+          if (uInp) uInp.value = btn.getAttribute('data-pick-saved-user') || '';
+          switchAuthMode('login');
+          pInp?.focus();
+        });
+
+        // Logout Buttons
+        document.getElementById('header-logout-btn')?.addEventListener('click', () => {
+          showAuthScreen();
+          showToast('आप लॉगआउट हो गए हैं।', 'info');
+        });
+        document.getElementById('sidebar-logout-btn')?.addEventListener('click', () => {
+          closeMobileSidebar();
+          showAuthScreen();
+          showToast('आप लॉगआउट हो गए हैं।', 'info');
+        });
+
+        // Sidebar & Tabs
+        document.getElementById('mobile-menu-toggle-btn')?.addEventListener('click', openMobileSidebar);
+        document.getElementById('mobile-sidebar-close-btn')?.addEventListener('click', closeMobileSidebar);
+        document.getElementById('mobile-sidebar-backdrop')?.addEventListener('click', closeMobileSidebar);
+
+        document.querySelectorAll('[data-nav-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-nav-tab')));
+        });
+
+        document.querySelectorAll('[data-mobile-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-mobile-tab')));
+        });
+
+        // Buy Credits Modal
+        document.getElementById('header-buy-credits-btn')?.addEventListener('click', openBuyCreditsModal);
+        document.getElementById('kpi-quick-buy-btn')?.addEventListener('click', openBuyCreditsModal);
+        document.getElementById('close-buy-modal-btn')?.addEventListener('click', closeBuyCreditsModal);
+        document.getElementById('buy-credits-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'buy-credits-modal') closeBuyCreditsModal();
+        });
+        document.getElementById('open-full-buy-section-btn')?.addEventListener('click', () => {
+          closeBuyCreditsModal();
+          switchTab('buy-credits');
+        });
+        document.getElementById('modal-copy-esewa-btn')?.addEventListener('click', () => {
+          copyToClipboard(receiverConfig.esewaNumber, 'eSewa Number');
+        });
+        document.getElementById('modal-copy-jazzcash-btn')?.addEventListener('click', () => {
+          copyToClipboard(receiverConfig.jazzcashNumber, 'JazzCash Number');
+        });
+
+        document.getElementById('mode-toggle-btn')?.addEventListener('click', toggleApiMode);
+
+        // Launch Group Form & Cost Preview
+        document.getElementById('launch-region')?.addEventListener('change', updateLaunchCostPreview);
+        document.getElementById('launch-bot-count')?.addEventListener('change', updateLaunchCostPreview);
+        document.getElementById('launch-duration')?.addEventListener('change', updateLaunchCostPreview);
+        document.getElementById('launch-group-form')?.addEventListener('submit', handleLaunchGroupSubmit);
+
+        document.getElementById('refresh-groups-btn')?.addEventListener('click', () => {
+          appState.groups.forEach((g) => {
+            if (g.status === 'running') {
+              g.glory = Number(g.glory || 0) + g.bots * 12;
+              g.logs.push(`[SYNC] Glory refreshed: ${g.glory}`);
+            }
+          });
+          saveState();
+          refreshCreditsUI();
+          renderActiveGroups();
+          showToast('Active Groups रिफ्रेश हो गए हैं।', 'success');
+        });
+
+        document.getElementById('active-groups-container')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-group-action]');
+          if (!btn) return;
+          handleGroupAction(btn.getAttribute('data-group-action'), btn.getAttribute('data-group-id'));
+        });
+
+        // Group Details Modal
+        document.getElementById('close-details-modal-x-btn')?.addEventListener('click', closeGroupDetailsModal);
+        document.getElementById('close-details-modal-btn')?.addEventListener('click', closeGroupDetailsModal);
+        document.getElementById('group-details-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'group-details-modal') closeGroupDetailsModal();
+        });
+
+        // Lightbox Modal
+        document.getElementById('close-lightbox-btn')?.addEventListener('click', closeScreenshotLightbox);
+        document.getElementById('screenshot-lightbox-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'screenshot-lightbox-modal') closeScreenshotLightbox();
+        });
+
+        // Buy Credits: Currency, Packages, Calculator, Gateways & Screenshot
+        document.querySelectorAll('.currency-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cur = btn.getAttribute('data-currency') === 'PKR' ? 'PKR' : 'NPR';
+            appState.paymentCurrency = cur;
+            appState.paymentMethod = cur === 'PKR' ? 'JazzCash' : 'eSewa';
+            saveState();
+            renderBuyCreditsSection();
+          });
+        });
+
+        document.getElementById('credit-packages-grid')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-select-pkg]');
+          if (!btn) return;
+          const q = Math.max(1, parseInt(btn.getAttribute('data-select-pkg') || '1', 10) || 1);
+          appState.selectedCreditQty = q;
+          saveState();
+          renderBuyCreditsSection();
+        });
+
+        document.getElementById('custom-credit-qty')?.addEventListener('input', (e) => {
+          appState.selectedCreditQty = Math.max(1, Math.min(500, parseInt(e.target.value || '1', 10) || 1));
+          saveState();
+          renderBuyCreditsSection();
+        });
+
+        document.getElementById('custom-credit-tier')?.addEventListener('change', (e) => {
+          appState.selectedCreditTier = e.target.value === 'premium' ? 'premium' : 'basic';
+          saveState();
+          renderBuyCreditsSection();
+        });
+
+        document.querySelectorAll('.gateway-select-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const m = card.getAttribute('data-method');
+            const c = card.getAttribute('data-currency');
+            if (m) appState.paymentMethod = m;
+            if (c) appState.paymentCurrency = c;
+            saveState();
+            renderBuyCreditsSection();
+          });
+        });
+
+        document.getElementById('copy-esewa-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyToClipboard(receiverConfig.esewaNumber, 'eSewa Number');
+        });
+        document.getElementById('copy-jazzcash-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyToClipboard(receiverConfig.jazzcashNumber, 'JazzCash Number');
+        });
+
+        // Screenshot Upload, Drag/Drop, Paste & Remove
+        const dropzone = document.getElementById('screenshot-dropzone');
+        const fileInp = document.getElementById('screenshot-file-input');
+
+        dropzone?.addEventListener('click', () => fileInp?.click());
+        dropzone?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInp?.click();
+          }
+        });
+        dropzone?.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-amber-400', 'bg-amber-500/5');
+        });
+        dropzone?.addEventListener('dragleave', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-amber-400', 'bg-amber-500/5');
+        });
+        dropzone?.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-amber-400', 'bg-amber-500/5');
+          const f = e.dataTransfer?.files?.[0];
+          if (f) processScreenshotFile(f);
+        });
+        fileInp?.addEventListener('change', (e) => {
+          const f = e.target?.files?.[0];
+          if (f) processScreenshotFile(f);
+        });
+        document.getElementById('remove-screenshot-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearScreenshotDraft();
+        });
+
+        document.addEventListener('paste', (e) => {
+          if (!currentUsername) return;
+          const items = e.clipboardData?.items;
+          if (!items) return;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.startsWith('image/')) {
+              const blob = items[i].getAsFile();
+              if (blob) {
+                processScreenshotFile(blob, `pasted_${Date.now()}.png`);
+                break;
+              }
+            }
+          }
+        });
+
+        document.getElementById('submit-screenshot-order-btn')?.addEventListener('click', handleSubmitScreenshotOrder);
+        document.getElementById('send-order-whatsapp-btn')?.addEventListener('click', handleSendOrderOnWhatsApp);
+
+        // Synced WhatsApp Inputs & Support Controls
+        document.getElementById('buy-whatsapp-number-input')?.addEventListener('input', (e) => {
+          syncWhatsAppInputs(e.target.value, 'buy-whatsapp-number-input');
+        });
+        document.getElementById('receiver-whatsapp-input')?.addEventListener('input', (e) => {
+          syncWhatsAppInputs(e.target.value, 'receiver-whatsapp-input');
+        });
+        document.getElementById('save-whatsapp-buy-btn')?.addEventListener('click', () => {
+          const raw = (document.getElementById('buy-whatsapp-number-input')?.value || '').trim();
+          if (normalizeDigits(raw).length < 8) {
+            showToast('कृपया मान्य WhatsApp नंबर (कम से कम 8 अंक) दर्ज करें।', 'error');
+            return;
+          }
+          syncWhatsAppInputs(raw, 'buy-whatsapp-number-input');
+          recordHistory('WHATSAPP', 'Saved Merchant & Support WhatsApp Number', raw, 'emerald');
+          renderHistory();
+          showToast('Merchant और Customer Support WhatsApp नंबर सेव हो गया है!', 'success');
+        });
+
+        document.querySelectorAll('[data-support-wa-href]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const raw = (receiverConfig.whatsappNumber || '').trim();
+            const topic = a.getAttribute('data-support-topic') || 'general';
+            const url = buildWhatsAppLink(raw, getSupportMessage(topic));
+            if (!url) {
+              e.preventDefault();
+              switchTab('buy-credits');
+              document.getElementById('buy-whatsapp-number-input')?.focus();
+              showToast('पहले कृपया Merchant & Support WhatsApp नंबर दर्ज करके सेव करें।', 'error');
+            } else {
+              a.setAttribute('href', url);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-copy-support-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const raw = (receiverConfig.whatsappNumber || '').trim();
+            if (normalizeDigits(raw).length < 8) {
+              showToast('कॉपी करने के लिए पहले WhatsApp नंबर सेव करें।', 'error');
+              return;
+            }
+            copyToClipboard(raw, 'Support WhatsApp Number');
+          });
+        });
+
+        document.querySelectorAll('[data-support-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            triggerSupportChat(btn.getAttribute('data-support-preset') || 'general');
+          });
+        });
+
+        // Coupons
+        document.getElementById('redeem-coupon-form')?.addEventListener('submit', handleRedeemCouponSubmit);
+        document.getElementById('create-coupon-form')?.addEventListener('submit', handleCreateCouponSubmit);
+        document.querySelectorAll('[data-fill-coupon]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('redeem-coupon-input');
+            if (inp) {
+              inp.value = btn.getAttribute('data-fill-coupon') || '';
+              inp.focus();
+            }
+          });
+        });
+        document.getElementById('coupons-list-container')?.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('button[data-copy-coupon]');
+          if (copyBtn) {
+            copyToClipboard(copyBtn.getAttribute('data-copy-coupon'), 'Coupon Code');
+            return;
+          }
+          const cancelBtn = e.target.closest('button[data-cancel-coupon]');
+          if (cancelBtn) {
+            handleCancelCouponRefund(cancelBtn.getAttribute('data-cancel-coupon'));
+          }
+        });
+
+        // Transactions & Admin Approve/Reject
+        document.getElementById('txn-new-order-btn')?.addEventListener('click', () => switchTab('buy-credits'));
+        document.getElementById('transactions-list-container')?.addEventListener('click', (e) => {
+          const proofBtn = e.target.closest('[data-view-proof]');
+          if (proofBtn) {
+            openScreenshotLightbox(proofBtn.getAttribute('data-view-proof'));
+            return;
+          }
+          const appBtn = e.target.closest('button[data-approve-txn]');
+          if (appBtn) {
+            handleApproveTxn(appBtn.getAttribute('data-approve-txn'));
+            return;
+          }
+          const rejBtn = e.target.closest('button[data-reject-txn]');
+          if (rejBtn) {
+            handleRejectTxn(rejBtn.getAttribute('data-reject-txn'));
+          }
+        });
+
+        // Glory Progression
+        document.getElementById('glory-group-selector')?.addEventListener('change', renderGloryProgression);
+        document.getElementById('capture-glory-snapshot-btn')?.addEventListener('click', handleCaptureSnapshot);
+
+        // Archive Restore
+        document.getElementById('archive-groups-container')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-restore-id]');
+          if (!btn) return;
+          handleRestoreArchived(btn.getAttribute('data-restore-id'), btn.getAttribute('data-restore-plus8h') === '1');
+        });
+
+        // Admin Unlock / Lock
+        document.getElementById('admin-unlock-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('account-admin-password-input');
+          const val = inp?.value || '';
+          if (val !== ADMIN_PASSWORD) {
+            showToast('गलत Admin पासवर्ड! कृपया सही पासवर्ड डालें।', 'error');
+            return;
+          }
+          appState.adminUnlocked = true;
+          if (inp) inp.value = '';
+          saveState();
+          refreshAdminUI();
+          renderTransactions();
+          recordHistory('ADMIN UNLOCK', 'Admin Mode unlocked', 'Order approval & rejection enabled', 'rose');
+          renderHistory();
+          showToast('Admin Mode अनलॉक हो गया है!', 'success');
+        });
+
+        document.getElementById('lock-admin-btn')?.addEventListener('click', () => {
+          appState.adminUnlocked = false;
+          saveState();
+          refreshAdminUI();
+          renderTransactions();
+          showToast('Admin Mode लॉक हो गया है।', 'info');
+        });
+
+        document.getElementById('go-to-transactions-admin-btn')?.addEventListener('click', () => {
+          switchTab('transactions');
+        });
+
+        // API Key & Reset to 0-Credit State
+        document.getElementById('toggle-api-key-vis-btn')?.addEventListener('click', () => {
+          const inp = document.getElementById('account-api-key-input');
+          const icon = document.getElementById('api-key-eye-icon');
+          if (!inp) return;
+          if (inp.type === 'password') {
+            inp.type = 'text';
+            if (icon) icon.className = 'fa-regular fa-eye-slash';
+          } else {
+            inp.type = 'password';
+            if (icon) icon.className = 'fa-regular fa-eye';
+          }
+        });
+
+        document.getElementById('save-api-settings-btn')?.addEventListener('click', () => {
+          appState.apiKey = (document.getElementById('account-api-key-input')?.value || '').trim();
+          appState.apiBaseUrl = (document.getElementById('account-base-url-input')?.value || 'https://ffglory.pro').trim();
+          saveState();
+          recordHistory('API KEY', 'Updated API settings', `Base URL: ${appState.apiBaseUrl}`, 'sky');
+          renderHistory();
+          showToast('API सेटिंग्स सेव हो गई हैं।', 'success');
+        });
+
+        document.getElementById('save-receiver-config-btn')?.addEventListener('click', () => {
+          receiverConfig = {
+            esewaName: (document.getElementById('receiver-esewa-name')?.value || DEFAULT_RECEIVER_CONFIG.esewaName).trim(),
+            esewaNumber: (document.getElementById('receiver-esewa-number')?.value || DEFAULT_RECEIVER_CONFIG.esewaNumber).trim(),
+            jazzcashName: (document.getElementById('receiver-jazzcash-name')?.value || DEFAULT_RECEIVER_CONFIG.jazzcashName).trim(),
+            jazzcashNumber: (document.getElementById('receiver-jazzcash-number')?.value || DEFAULT_RECEIVER_CONFIG.jazzcashNumber).trim(),
+            whatsappNumber: (document.getElementById('receiver-whatsapp-input')?.value || '').trim(),
+          };
+          saveState();
+          renderBuyCreditsSection();
+          refreshWhatsAppUI();
+          recordHistory('RECEIVER', 'Updated Payment Receiver & WhatsApp Support', 'Synced across dashboard', 'emerald');
+          renderHistory();
+          showToast('Payment Receiver और WhatsApp Support विवरण सेव हो गए।', 'success');
+        });
+
+        document.getElementById('reset-receiver-defaults-btn')?.addEventListener('click', () => {
+          receiverConfig = { ...DEFAULT_RECEIVER_CONFIG };
+          saveState();
+          renderAccountSettings();
+          renderBuyCreditsSection();
+          refreshWhatsAppUI();
+          showToast('डिफ़ॉल्ट eSewa और JazzCash विवरण रीसेट हो गए।', 'info');
+        });
+
+        document.getElementById('reset-zero-credit-btn')?.addEventListener('click', () => {
+          appState = buildFreshZeroState();
+          receiverConfig = appState.receiverConfig;
+          pendingScreenshotDraft = null;
+          saveState();
+          renderAll();
+          switchTab('dashboard');
+          showToast('वर्तमान अकाउंट के लिए 0-Credit फ़्रेश स्टेट रीसेट हो गया है।', 'success');
+        });
+      }
+
+      // Live uptime & glory progression ticker for running groups
+      setInterval(() => {
+        if (!currentUsername) return;
+        let ticked = false;
+        appState.groups.forEach((g) => {
+          if (g.status === 'running') {
+            g.uptimeSeconds = Number(g.uptimeSeconds || 0) + 1;
+            if (g.uptimeSeconds % 4 === 0) {
+              g.glory = Number(g.glory || 0) + Math.max(1, g.bots);
+            }
+            ticked = true;
+          }
+        });
+
+        if (ticked) {
+          const dashVisible = !document.getElementById('view-dashboard')?.classList.contains('hidden');
+          if (dashVisible) {
+            renderActiveGroups();
+          }
+          if (activeDetailsGroupId) {
+            openGroupDetailsModal(activeDetailsGroupId);
+          }
+        }
+      }, 1000);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindAllEvents();
+        switchAuthMode('login');
+
+        let savedSession = '';
+        try {
+          savedSession = normalizeUsername(sessionStorage.getItem(SESSION_STORAGE_KEY) || '');
+        } catch (err) {
+          savedSession = '';
+        }
+        const usersStore = loadUsersStore();
+        if (savedSession && usersStore[savedSession]) {
+          enterDashboardForUser(savedSession, false);
+        } else {
+          showAuthScreen();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
